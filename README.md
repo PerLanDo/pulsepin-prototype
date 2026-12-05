@@ -9,10 +9,12 @@ Live showcase for **PulsePin** (*Silent SOS Location Alert*) by **HomeSafe Innov
 
 | Page / Asset | Description |
 |---|---|
-| `index.html` | Hub page introducing PulsePin, linking to both interactive prototypes, embedding the Business Model Canvas and 14-second Silent SOS scenario video |
+| `index.html` | Full-window hub introducing PulsePin, linking to both interactive prototypes, embedding the narrated 1:46 product walkthrough video with interactive chapters, and displaying the Business Model Canvas |
 | `3d-prototype.html` | Interactive Three.js 3D studio for the Carabiner Keychain and Silicone Bracelet, with exploded internal views and interactive 2-second hold demos |
 | `app-prototype.html` | Clickable simulation of Ana's phone, Guardian Liza's live alert screen, and the sample MSU-IIT Campus Security Desk responder console |
 | `bmc.html` | Interactive zoomable Business Model Canvas viewer with PDF download (`assets/PulsePin-Business-Model-Canvas.pdf`) |
-| `assets/` | Product mockups, BMC PNG & PDF, and the 14-second Silent SOS scenario MP4 |
+| `assets/pulsepin-walkthrough.mp4` | Complete 1:46 narrated product walkthrough video with Kokoro voice-over, captions, and sound cues |
+| `assets/walkthrough-poster.jpg` | 16:9 poster thumbnail for the walkthrough video |
+| `assets/` | Product mockups, 3D renders, and Business Model Canvas PNG & PDF |
 
 *Concept & pitch stage prototypes — specifications, timing, and unit figures are targets or estimates.*

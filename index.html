@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PulsePin · Prototypes &amp; Business Model Canvas</title>
-<meta name="description" content="PulsePin (HomeSafe Innovations) — Interactive 3D Hardware Prototype, Clickable App & Partner Responder Prototype, and Business Model Canvas for ENT101 at MSU-IIT.">
+<meta name="description" content="PulsePin (HomeSafe Innovations) — Interactive 3D Hardware Prototype, Clickable App & Partner Responder Prototype, Narrated Product Walkthrough, and Business Model Canvas for ENT101 at MSU-IIT.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 5C19.5 5 11 14.3 11 26c0 14.5 21 33 21 33s21-18.5 21-33C53 14.3 44.5 5 32 5z' fill='%232B4C67' stroke='%237EC3C8' stroke-width='3'/%3E%3Ccircle cx='32' cy='26' r='12' fill='%23fff'/%3E%3Cpath d='M3 26h20l3-7 4 15 4-12 2 4h25' fill='none' stroke='%23FF4F5E' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,9 +43,9 @@ a:focus-visible,button:focus-visible{
 }
 .container{
   width:100%;
-  max-width:1180px;
+  max-width:none;
   margin:0 auto;
-  padding:0 24px;
+  padding:0 clamp(20px, 2.6vw, 48px);
 }
 
 /* Header */
@@ -53,7 +53,7 @@ a:focus-visible,button:focus-visible{
   position:sticky;
   top:0;
   z-index:40;
-  background:rgba(247,247,250,.92);
+  background:rgba(247,247,250,.94);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
 }
@@ -158,13 +158,19 @@ a:focus-visible,button:focus-visible{
 
 /* Hero */
 .hero{
-  padding:42px 0 36px;
+  padding:clamp(26px, 3vw, 44px) 0 clamp(24px, 2.5vw, 36px);
 }
 .hero-grid{
   display:grid;
-  grid-template-columns:1.08fr .92fr;
-  gap:36px;
-  align-items:center;
+  grid-template-columns:minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap:clamp(24px, 3vw, 56px);
+  align-items:stretch;
+}
+.hero-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
 }
 .eyebrow{
   display:inline-flex;
@@ -187,25 +193,25 @@ a:focus-visible,button:focus-visible{
 }
 .hero h1{
   margin:14px 0 8px;
-  font-size:clamp(28px,3.6vw,42px);
+  font-size:clamp(30px, 3.2vw, 50px);
   font-weight:800;
-  line-height:1.12;
+  line-height:1.10;
   letter-spacing:-.025em;
   color:var(--slate);
 }
 .tagline{
   margin:0 0 14px;
   font-family:"Caveat",cursive;
-  font-size:31px;
+  font-size:clamp(28px, 2.4vw, 38px);
   font-weight:700;
   line-height:1.1;
   color:var(--red);
 }
 .hero-desc{
   margin:0 0 24px;
-  font-size:15.5px;
+  font-size:clamp(15.5px, 1.1vw, 18px);
   color:var(--muted);
-  max-width:56ch;
+  max-width:66ch;
 }
 .hero-actions{
   display:flex;
@@ -216,30 +222,31 @@ a:focus-visible,button:focus-visible{
   background:var(--mist);
   border:1px solid rgba(43,76,103,.12);
   border-radius:var(--radius-lg);
-  padding:24px 22px 18px;
+  padding:clamp(20px, 2.4vw, 34px);
   box-shadow:var(--shadow-sm);
   display:flex;
   flex-direction:column;
   align-items:center;
+  justify-content:center;
   text-align:center;
 }
 .hero-media img{
   width:100%;
-  max-width:460px;
+  max-width:680px;
   height:auto;
   display:block;
   object-fit:contain;
 }
 .hero-caption{
-  margin-top:12px;
-  font-size:12.5px;
+  margin-top:14px;
+  font-size:13px;
   font-weight:600;
   color:var(--slate);
 }
 
 /* Section heads */
 .section{
-  padding:28px 0 36px;
+  padding:clamp(22px, 2.4vw, 34px) 0 clamp(26px, 2.8vw, 40px);
 }
 .sec-head{
   display:flex;
@@ -259,7 +266,7 @@ a:focus-visible,button:focus-visible{
 }
 .sec-head h2{
   margin:0;
-  font-size:clamp(22px,2.5vw,28px);
+  font-size:clamp(22px,2.2vw,30px);
   font-weight:800;
   letter-spacing:-.02em;
   color:var(--slate);
@@ -274,7 +281,7 @@ a:focus-visible,button:focus-visible{
 .proto-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:24px;
+  gap:clamp(18px, 2vw, 28px);
 }
 .card{
   background:#fff;
@@ -286,7 +293,7 @@ a:focus-visible,button:focus-visible{
   flex-direction:column;
 }
 .card-media{
-  aspect-ratio:16/10;
+  aspect-ratio:16/9;
   width:100%;
   background:#efefed;
   border-bottom:1px solid var(--line);
@@ -301,14 +308,14 @@ a:focus-visible,button:focus-visible{
 }
 .flow-diagram{
   background:linear-gradient(180deg,#EBF5F6 0%,#F7F7FA 100%);
-  padding:18px;
+  padding:clamp(16px, 2vw, 26px);
   display:flex;
   flex-direction:column;
   justify-content:center;
-  gap:12px;
+  gap:14px;
 }
 .flow-title{
-  font-size:11px;
+  font-size:11.5px;
   font-weight:800;
   letter-spacing:.12em;
   text-transform:uppercase;
@@ -319,17 +326,17 @@ a:focus-visible,button:focus-visible{
   display:grid;
   grid-template-columns:1fr auto 1fr auto 1fr;
   align-items:stretch;
-  gap:8px;
+  gap:10px;
 }
 .flow-box{
   background:#fff;
   border:1px solid rgba(43,76,103,.15);
   border-radius:14px;
-  padding:12px 10px;
+  padding:14px 12px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  gap:6px;
+  gap:7px;
   box-shadow:0 6px 16px rgba(23,41,58,.05);
 }
 .flow-box.dark{
@@ -347,33 +354,33 @@ a:focus-visible,button:focus-visible{
   font-weight:800;
   letter-spacing:.05em;
   text-transform:uppercase;
-  padding:3px 7px;
+  padding:3px 8px;
   border-radius:999px;
 }
 .flow-badge.dark{background:rgba(126,195,200,.18);color:var(--teal)}
 .flow-badge.red{background:rgba(255,79,94,.14);color:#C82336}
 .flow-badge.slate{background:var(--mist);color:var(--slate)}
 .flow-box strong{
-  font-size:12.5px;
+  font-size:13.5px;
   font-weight:800;
   line-height:1.25;
 }
 .flow-box span{
-  font-size:11px;
-  line-height:1.35;
-  opacity:.82;
+  font-size:11.5px;
+  line-height:1.38;
+  opacity:.84;
 }
 .flow-arrow{
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:16px;
+  font-size:17px;
   font-weight:800;
   color:var(--slate);
   opacity:.65;
 }
 .card-body{
-  padding:22px 24px 24px;
+  padding:22px 26px 26px;
   display:flex;
   flex-direction:column;
   flex:1;
@@ -388,14 +395,14 @@ a:focus-visible,button:focus-visible{
 }
 .card-body h3{
   margin:0 0 8px;
-  font-size:20px;
+  font-size:21px;
   font-weight:800;
   color:var(--slate);
   letter-spacing:-.01em;
 }
 .card-body p{
   margin:0 0 18px;
-  font-size:14px;
+  font-size:14.5px;
   color:var(--muted);
 }
 .card-meta{
@@ -420,13 +427,151 @@ a:focus-visible,button:focus-visible{
   gap:10px;
 }
 
+/* Complete Walkthrough Video + Chapters */
+.walkthrough-panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-md);
+  padding:clamp(18px, 2vw, 26px);
+}
+.walkthrough-grid{
+  display:grid;
+  grid-template-columns:minmax(0, 1.6fr) minmax(320px, 0.8fr);
+  gap:24px;
+  align-items:stretch;
+}
+.video-stage{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:12px;
+}
+.video-wrap{
+  aspect-ratio:16/9;
+  width:100%;
+  border-radius:16px;
+  overflow:hidden;
+  background:#0E1B28;
+  border:1px solid var(--line);
+}
+.video-wrap video{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:contain;
+}
+.video-caption{
+  margin:0;
+  font-size:13.5px;
+  color:var(--muted);
+}
+.chapters-box{
+  background:var(--off);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.chapters-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:2px 4px 6px;
+  border-bottom:1px solid var(--line);
+}
+.chapters-head strong{
+  font-size:13.5px;
+  font-weight:800;
+  color:var(--slate);
+}
+.chapters-head span{
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--teal-ink);
+}
+.chapter-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  flex:1;
+}
+.chapter-btn{
+  width:100%;
+  text-align:left;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:9px 11px;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:10px;
+  align-items:center;
+  cursor:pointer;
+  font-family:inherit;
+  transition:border-color .15s ease,background-color .15s ease,transform .1s ease;
+}
+.chapter-btn:hover{
+  border-color:rgba(43,76,103,.38);
+  background:var(--mist);
+}
+.chapter-btn:active{transform:translateY(1px)}
+.chapter-btn.active{
+  background:var(--slate);
+  border-color:var(--slate);
+  color:#fff;
+}
+.ch-time{
+  font-size:11.5px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  padding:4px 8px;
+  border-radius:7px;
+  background:var(--mist);
+  color:var(--slate);
+  min-width:46px;
+  text-align:center;
+}
+.chapter-btn.active .ch-time{
+  background:rgba(126,195,200,.24);
+  color:#fff;
+}
+.ch-text{
+  min-width:0;
+}
+.ch-title{
+  display:block;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.2;
+  color:var(--slate);
+}
+.chapter-btn.active .ch-title{
+  color:#fff;
+}
+.ch-sub{
+  display:block;
+  font-size:11.5px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  margin-top:2px;
+}
+.chapter-btn.active .ch-sub{
+  color:#D7E8EC;
+}
+
 /* BMC Section */
 .bmc-panel{
   background:#fff;
   border:1px solid var(--line);
   border-radius:var(--radius-lg);
   box-shadow:var(--shadow-md);
-  padding:20px;
+  padding:clamp(16px, 1.8vw, 24px);
 }
 .bmc-actions{
   display:flex;
@@ -449,7 +594,7 @@ a:focus-visible,button:focus-visible{
   transition:transform .22s ease;
 }
 .bmc-frame:hover img{
-  transform:scale(1.008);
+  transform:scale(1.006);
 }
 .bmc-hint{
   position:absolute;
@@ -465,66 +610,38 @@ a:focus-visible,button:focus-visible{
   box-shadow:0 6px 18px rgba(0,0,0,.18);
 }
 
-/* Scenario Video */
-.video-card{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:var(--radius-lg);
-  box-shadow:var(--shadow-sm);
-  padding:22px;
-  max-width:860px;
-  margin:0 auto;
-}
-.video-wrap{
-  border-radius:14px;
-  overflow:hidden;
-  background:#111B24;
-  border:1px solid var(--line);
-}
-.video-wrap video{
-  width:100%;
-  height:auto;
-  display:block;
-}
-.video-caption{
-  margin:14px 0 0;
-  font-size:13.5px;
-  color:var(--muted);
-  text-align:center;
-}
-
 /* Facts strip */
 .facts-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
+  gap:clamp(14px, 1.8vw, 24px);
 }
 .fact-card{
   background:#fff;
   border:1px solid var(--line);
   border-radius:var(--radius-md);
-  padding:18px 20px;
+  padding:20px 22px;
   box-shadow:var(--shadow-sm);
 }
 .fact-card strong{
   display:block;
-  font-size:15px;
+  font-size:15.5px;
   font-weight:800;
   color:var(--slate);
   margin-bottom:6px;
 }
 .fact-card p{
   margin:0;
-  font-size:13px;
+  font-size:13.5px;
   color:var(--muted);
 }
 
 /* Footer */
 .site-footer{
-  margin-top:24px;
+  margin-top:20px;
   background:#fff;
   border-top:1px solid var(--line);
-  padding:26px 0 30px;
+  padding:26px 0 32px;
 }
 .footer-grid{
   display:flex;
@@ -532,7 +649,7 @@ a:focus-visible,button:focus-visible{
   justify-content:space-between;
   gap:20px;
   flex-wrap:wrap;
-  font-size:13px;
+  font-size:13.5px;
   color:var(--muted);
 }
 .footer-grid strong{color:var(--slate)}
@@ -544,6 +661,9 @@ a:focus-visible,button:focus-visible{
   color:var(--muted);
 }
 
+@media (max-width:1079px){
+  .walkthrough-grid{grid-template-columns:1fr}
+}
 @media (max-width:940px){
   .hero-grid{grid-template-columns:1fr;gap:24px}
   .proto-grid{grid-template-columns:1fr}
@@ -552,10 +672,10 @@ a:focus-visible,button:focus-visible{
 @media (max-width:640px){
   .container{padding:0 16px}
   .nav-links{display:none}
-  .hero{padding:26px 0 22px}
+  .hero{padding:22px 0 18px}
   .flow-steps{grid-template-columns:1fr;gap:6px}
   .flow-arrow{transform:rotate(90deg);padding:2px 0}
-  .bmc-panel,.video-card,.card-body{padding:16px}
+  .bmc-panel,.walkthrough-panel,.card-body{padding:16px}
   .bmc-hint{position:static;display:inline-block;margin:10px}
 }
 </style>
@@ -577,8 +697,8 @@ a:focus-visible,button:focus-visible{
     </a>
     <nav class="nav-links" aria-label="Page sections">
       <a href="#prototypes">Prototypes</a>
+      <a href="#video">Walkthrough Video</a>
       <a href="#bmc">Business Model Canvas</a>
-      <a href="#video">Scenario Video</a>
     </nav>
   </div>
 </header>
@@ -587,7 +707,7 @@ a:focus-visible,button:focus-visible{
   <!-- HERO -->
   <section class="hero">
     <div class="container hero-grid">
-      <div>
+      <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>ENT101 · MSU-IIT · HomeSafe Innovations</div>
         <h1>PulsePin Interactive Prototypes &amp; Business Model Canvas</h1>
         <p class="tagline">One press. Help is on the way.</p>
@@ -597,7 +717,8 @@ a:focus-visible,button:focus-visible{
         <div class="hero-actions">
           <a href="app-prototype.html" class="btn btn-primary">Launch App Prototype →</a>
           <a href="3d-prototype.html" class="btn btn-secondary">Explore 3D Hardware</a>
-          <a href="#bmc" class="btn btn-ghost">Jump to BMC</a>
+          <a href="#video" class="btn btn-ghost">Watch Walkthrough</a>
+          <a href="#bmc" class="btn btn-ghost">View BMC</a>
         </div>
       </div>
 
@@ -686,6 +807,97 @@ a:focus-visible,button:focus-visible{
     </div>
   </section>
 
+  <!-- COMPLETE WALKTHROUGH VIDEO -->
+  <section class="section" id="video">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Narrated End-to-End Demo</div>
+          <h2>Complete Product Walkthrough Video</h2>
+          <p class="sec-sub">Full 1:46 scenario walkthrough with voice-over narration and on-screen captions—separate from the slide deck clip.</p>
+        </div>
+      </div>
+
+      <div class="walkthrough-panel">
+        <div class="walkthrough-grid">
+          <div class="video-stage">
+            <div class="video-wrap">
+              <video id="walkthroughVideo" controls playsinline preload="metadata" poster="assets/walkthrough-poster.jpg" src="assets/pulsepin-walkthrough.mp4"></video>
+            </div>
+            <p class="video-caption">
+              Includes voice-over narration, soft UI sound cues, and lower-third captions covering hardware hold, dark phone, live GPS, three-tier SMS fallback, Safe/Duress PINs, 1-tap dispatch, and RA 4200 Announced Safety Audio.
+            </p>
+          </div>
+
+          <aside class="chapters-box" aria-label="Walkthrough video chapters">
+            <div class="chapters-head">
+              <strong>Walkthrough Chapters</strong>
+              <span>Click to jump</span>
+            </div>
+            <div class="chapter-list" id="chapterList">
+              <button type="button" class="chapter-btn active" data-time="0">
+                <span class="ch-time">0:00</span>
+                <span class="ch-text">
+                  <span class="ch-title">01 · Meet PulsePin</span>
+                  <span class="ch-sub">Carabiner keychain &amp; silicone bracelet overview</span>
+                </span>
+              </button>
+              <button type="button" class="chapter-btn" data-time="14.85">
+                <span class="ch-time">0:14</span>
+                <span class="ch-text">
+                  <span class="ch-title">02 · 2-Second Silent SOS Hold</span>
+                  <span class="ch-sub">Recessed 260 gf button, dark phone &amp; 1 silent buzz</span>
+                </span>
+              </button>
+              <button type="button" class="chapter-btn" data-time="28.25">
+                <span class="ch-time">0:28</span>
+                <span class="ch-text">
+                  <span class="ch-title">03 · Guardian Live Alert &amp; Map</span>
+                  <span class="ch-sub">Under-3s alert target, last-known fix &amp; live GPS</span>
+                </span>
+              </button>
+              <button type="button" class="chapter-btn" data-time="40.52">
+                <span class="ch-time">0:40</span>
+                <span class="ch-text">
+                  <span class="ch-title">04 · Three-Tier Connectivity &amp; SMS</span>
+                  <span class="ch-sub">Cloud SMS, Android SIM fallback &amp; no-signal retry</span>
+                </span>
+              </button>
+              <button type="button" class="chapter-btn" data-time="54.19">
+                <span class="ch-time">0:54</span>
+                <span class="ch-text">
+                  <span class="ch-title">05 · Safe PIN &amp; Duress PIN</span>
+                  <span class="ch-sub">Cancel false alarms or send silent duress warning</span>
+                </span>
+              </button>
+              <button type="button" class="chapter-btn" data-time="67.05">
+                <span class="ch-time">1:07</span>
+                <span class="ch-text">
+                  <span class="ch-title">06 · One-Tap Call &amp; Security Dispatch</span>
+                  <span class="ch-sub">Ask if safe, dispatcher script &amp; MSU-IIT Security</span>
+                </span>
+              </button>
+              <button type="button" class="chapter-btn" data-time="84.46">
+                <span class="ch-time">1:24</span>
+                <span class="ch-text">
+                  <span class="ch-title">07 · Announced Safety Audio</span>
+                  <span class="ch-sub">Dedicated side button &amp; RA 4200 compliant notice</span>
+                </span>
+              </button>
+              <button type="button" class="chapter-btn" data-time="97.89">
+                <span class="ch-time">1:37</span>
+                <span class="ch-text">
+                  <span class="ch-title">08 · HomeSafe Innovations</span>
+                  <span class="ch-sub">Safety never paywalled · One press, help is on the way</span>
+                </span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- BUSINESS MODEL CANVAS -->
   <section class="section" id="bmc">
     <div class="container">
@@ -706,26 +918,6 @@ a:focus-visible,button:focus-visible{
           <img src="assets/bmc.png" alt="PulsePin Business Model Canvas — HomeSafe Innovations">
           <span class="bmc-hint">Click to open zoomable viewer</span>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCENARIO ANIMATION -->
-  <section class="section" id="video">
-    <div class="container">
-      <div class="sec-head" style="justify-content:center;text-align:center">
-        <div>
-          <div class="sec-kicker">Pitch Walkthrough</div>
-          <h2>Silent SOS Scenario Video</h2>
-        </div>
-      </div>
-      <div class="video-card">
-        <div class="video-wrap">
-          <video controls playsinline preload="metadata" src="assets/pulsepin-animation.mp4"></video>
-        </div>
-        <p class="video-caption">
-          14-second Silent SOS walkthrough — shows the 2-second hold, dark screen, guardian live alert, SMS, and one-tap emergency call. No narration; designed for live pitch.
-        </p>
       </div>
     </div>
   </section>
@@ -769,5 +961,52 @@ a:focus-visible,button:focus-visible{
   </div>
 </footer>
 
+<script>
+(() => {
+  const video = document.getElementById('walkthroughVideo');
+  const buttons = Array.from(document.querySelectorAll('#chapterList .chapter-btn'));
+  if (!video || !buttons.length) return;
+
+  const times = buttons.map((btn) => Number(btn.dataset.time) || 0);
+
+  function setActive(index){
+    buttons.forEach((btn, i) => {
+      const on = i === index;
+      btn.classList.toggle('active', on);
+      if (on) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
+  }
+
+  function seekAndPlay(t){
+    const doSeek = () => {
+      video.currentTime = t;
+      video.play().catch(() => {});
+    };
+    if (video.readyState >= 1) {
+      doSeek();
+    } else {
+      video.addEventListener('loadedmetadata', doSeek, {once: true});
+      video.load();
+    }
+  }
+
+  buttons.forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      setActive(i);
+      seekAndPlay(times[i]);
+    });
+  });
+
+  video.addEventListener('timeupdate', () => {
+    const cur = video.currentTime + 0.15;
+    let activeIdx = 0;
+    for (let i = 0; i < times.length; i++) {
+      if (cur >= times[i]) activeIdx = i;
+    }
+    setActive(activeIdx);
+  });
+})();
+</script>
 </body>
 </html>
