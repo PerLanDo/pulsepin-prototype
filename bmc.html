@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulsePin · Business Model Canvas</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 5C19.5 5 11 14.3 11 26c0 14.5 21 33 21 33s21-18.5 21-33C53 14.3 44.5 5 32 5z' fill='%232B4C67' stroke='%237EC3C8' stroke-width='3'/%3E%3Ccircle cx='32' cy='26' r='12' fill='%23fff'/%3E%3Cpath d='M3 26h20l3-7 4 15 4-12 2 4h25' fill='none' stroke='%23FF4F5E' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#2B4C67;
+  --slate-d:#1E364B;
+  --red:#FF4F5E;
+  --red-d:#E33B4B;
+  --teal:#7EC3C8;
+  --mist:#E3F1F2;
+  --off:#F7F7FA;
+  --ink:#17293A;
+  --muted:#516578;
+  --line:rgba(43,76,103,.15);
+  --shadow:0 16px 42px rgba(23,41,58,.10);
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  min-height:100%;
+  background:var(--off);
+  color:var(--ink);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+}
+body{
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1520px;
+  margin:0 auto;
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.brand-group{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand-mark{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--slate);
+}
+.brand-mark svg{
+  width:32px;
+  height:32px;
+  flex:none;
+}
+.brand-title{
+  display:flex;
+  flex-direction:column;
+  line-height:1.15;
+}
+.brand-title strong{
+  font-size:15.5px;
+  font-weight:800;
+  color:var(--slate);
+  letter-spacing:-.01em;
+}
+.brand-title span{
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--muted);
+}
+.pill-link,.ctrl-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:36px;
+  padding:0 13px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--slate);
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+  transition:border-color .15s ease,background-color .15s ease,color .15s ease,transform .12s ease;
+}
+.pill-link:hover,.ctrl-btn:hover{
+  border-color:rgba(43,76,103,.42);
+  background:var(--mist);
+}
+.ctrl-btn:active,.pill-link:active{transform:translateY(1px)}
+.ctrl-btn[aria-pressed="true"]{
+  background:var(--slate);
+  border-color:var(--slate);
+  color:#fff;
+}
+.btn-pdf{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+}
+.btn-pdf:hover{
+  background:var(--red-d);
+  border-color:var(--red-d);
+  color:#fff;
+}
+.toolbar-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.switcher{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.zoom-bar{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--off);
+}
+.zoom-bar .ctrl-btn{
+  min-height:30px;
+  padding:0 11px;
+  border-color:transparent;
+  background:transparent;
+}
+.zoom-bar .ctrl-btn:hover{
+  background:#fff;
+  border-color:var(--line);
+}
+.zoom-bar .ctrl-btn[aria-pressed="true"]{
+  background:var(--slate);
+  color:#fff;
+  border-color:var(--slate);
+}
+.zoom-readout{
+  min-width:56px;
+  text-align:center;
+  font-size:12px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  color:var(--slate);
+  padding:0 4px;
+}
+.viewer-wrap{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  padding:18px 20px 14px;
+  gap:10px;
+}
+.hint-row{
+  max-width:1520px;
+  width:100%;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.hint-row b{color:var(--slate)}
+.canvas-stage{
+  flex:1;
+  width:100%;
+  max-width:1520px;
+  margin:0 auto;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  overflow:auto;
+  padding:16px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  min-height:420px;
+  user-select:none;
+}
+.canvas-stage.can-pan{
+  cursor:grab;
+  justify-content:flex-start;
+}
+.canvas-stage.panning{cursor:grabbing}
+.canvas-stage img{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  border-radius:10px;
+  cursor:zoom-in;
+  transition:box-shadow .15s ease;
+}
+.canvas-stage.zoomed img{
+  max-width:none;
+  cursor:grab;
+}
+.canvas-stage.panning img{cursor:grabbing}
+.footer{
+  border-top:1px solid var(--line);
+  background:#fff;
+  padding:14px 20px;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.footer-inner{
+  max-width:1520px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.footer strong{color:var(--slate)}
+@media (max-width:840px){
+  .topbar-inner{padding:10px 14px}
+  .viewer-wrap{padding:12px 14px}
+  .canvas-stage{padding:10px;border-radius:14px}
+  .switcher{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <a href="./" class="pill-link">← Back to Hub</a>
+      <a href="./" class="brand-mark" aria-label="PulsePin Hub">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 5C19.5 5 11 14.3 11 26c0 14.5 21 33 21 33s21-18.5 21-33C53 14.3 44.5 5 32 5z" fill="#2B4C67" stroke="#7EC3C8" stroke-width="3"/>
+          <circle cx="32" cy="26" r="12" fill="#fff"/>
+          <path d="M3 26h20l3-7 4 15 4-12 2 4h25" fill="none" stroke="#FF4F5E" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-title">
+          <strong>Business Model Canvas</strong>
+          <span>PulsePin · HomeSafe Innovations</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="toolbar-right">
+      <nav class="switcher" aria-label="Other prototypes">
+        <a href="3d-prototype.html" class="pill-link">3D Prototype</a>
+        <a href="app-prototype.html" class="pill-link">App Prototype</a>
+      </nav>
+
+      <div class="zoom-bar" role="group" aria-label="Zoom controls">
+        <button type="button" class="ctrl-btn" id="fitBtn" aria-pressed="true">Fit</button>
+        <button type="button" class="ctrl-btn" id="zoomOutBtn" aria-label="Zoom out">−</button>
+        <span class="zoom-readout" id="zoomReadout">Fit</span>
+        <button type="button" class="ctrl-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+        <button type="button" class="ctrl-btn" id="fullBtn" aria-pressed="false">100%</button>
+      </div>
+
+      <a href="assets/PulsePin-Business-Model-Canvas.pdf" target="_blank" rel="noopener" class="pill-link">Open PDF ↗</a>
+      <a href="assets/PulsePin-Business-Model-Canvas.pdf" download="PulsePin-Business-Model-Canvas.pdf" class="pill-link btn-pdf">Download PDF</a>
+    </div>
+  </div>
+</header>
+
+<main class="viewer-wrap">
+  <div class="hint-row">
+    <span><b>Tip:</b> Click the canvas to zoom in, use <b>Ctrl + Scroll</b> or the zoom buttons, and drag to pan when zoomed in.</span>
+    <span>Concept &amp; pitch stage estimates · Updated 2026-11-28</span>
+  </div>
+  <div class="canvas-stage" id="stage" tabindex="0" aria-label="PulsePin Business Model Canvas viewer">
+    <img id="bmcImg" src="assets/bmc.png" alt="PulsePin Business Model Canvas showing Key Partners, Key Activities, Value Propositions, Customer Relationships, Customer Segments, Key Resources, Distribution Channels, Cost Structure, and Revenue Streams" draggable="false">
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span><strong>HomeSafe Innovations</strong> · Shayne M. Sabayton, Perlan Jubay &amp; Johary Mimbala</span>
+    <span><strong>ENT101</strong>: Fundamentals of Innovation-Driven Entrepreneurship · MSU-IIT · Instructor: Mrs. Shiny Rose S. Narit</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const img = document.getElementById('bmcImg');
+  const fitBtn = document.getElementById('fitBtn');
+  const fullBtn = document.getElementById('fullBtn');
+  const zoomInBtn = document.getElementById('zoomInBtn');
+  const zoomOutBtn = document.getElementById('zoomOutBtn');
+  const readout = document.getElementById('zoomReadout');
+
+  const MIN_ZOOM = 0.75;
+  const MAX_ZOOM = 2.50;
+  const STEP = 0.25;
+
+  let mode = 'fit';
+  let zoom = 1;
+
+  function clamp(v){
+    return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(v * 100) / 100));
+  }
+
+  function currentFitScale(){
+    if (!img.naturalWidth) return 1;
+    const avail = Math.max(320, stage.clientWidth - 32);
+    return Math.min(1, avail / img.naturalWidth);
+  }
+
+  function apply(){
+    if (mode === 'fit') {
+      stage.classList.remove('zoomed', 'can-pan');
+      img.style.width = '100%';
+      fitBtn.setAttribute('aria-pressed', 'true');
+      fullBtn.setAttribute('aria-pressed', 'false');
+      const pct = Math.round(currentFitScale() * 100);
+      readout.textContent = img.naturalWidth ? `Fit (${pct}%)` : 'Fit';
+    } else {
+      const natW = img.naturalWidth || 1600;
+      img.style.width = `${Math.round(natW * zoom)}px`;
+      stage.classList.add('zoomed');
+      const canPan = stage.scrollWidth > stage.clientWidth + 2 || stage.scrollHeight > stage.clientHeight + 2;
+      stage.classList.toggle('can-pan', canPan);
+      fitBtn.setAttribute('aria-pressed', 'false');
+      fullBtn.setAttribute('aria-pressed', Math.abs(zoom - 1) < 0.01 ? 'true' : 'false');
+      readout.textContent = `${Math.round(zoom * 100)}%`;
+    }
+  }
+
+  function setFit(){
+    mode = 'fit';
+    apply();
+  }
+
+  function setZoom(next){
+    mode = 'manual';
+    zoom = clamp(next);
+    apply();
+  }
+
+  fitBtn.addEventListener('click', setFit);
+  fullBtn.addEventListener('click', () => setZoom(1));
+  zoomInBtn.addEventListener('click', () => {
+    const base = mode === 'fit' ? currentFitScale() : zoom;
+    setZoom(base + STEP);
+  });
+  zoomOutBtn.addEventListener('click', () => {
+    const base = mode === 'fit' ? currentFitScale() : zoom;
+    const next = base - STEP;
+    if (next <= currentFitScale() + 0.02 && mode === 'manual' && base <= 1) {
+      setFit();
+    } else {
+      setZoom(next);
+    }
+  });
+
+  stage.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    const base = mode === 'fit' ? currentFitScale() : zoom;
+    setZoom(base + (e.deltaY < 0 ? 0.15 : -0.15));
+  }, { passive: false });
+
+  let dragging = false;
+  let moved = 0;
+  let startX = 0;
+  let startY = 0;
+  let startScrollLeft = 0;
+  let startScrollTop = 0;
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    dragging = true;
+    moved = 0;
+    startX = e.clientX;
+    startY = e.clientY;
+    startScrollLeft = stage.scrollLeft;
+    startScrollTop = stage.scrollTop;
+    if (mode === 'manual') stage.classList.add('panning');
+    stage.setPointerCapture(e.pointerId);
+  });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    moved = Math.max(moved, Math.hypot(dx, dy));
+    if (mode === 'manual') {
+      stage.scrollLeft = startScrollLeft - dx;
+      stage.scrollTop = startScrollTop - dy;
+    }
+  });
+
+  function endDrag(e){
+    if (!dragging) return;
+    dragging = false;
+    stage.classList.remove('panning');
+    if (stage.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId);
+    if (moved < 5 && e.target === img) {
+      if (mode === 'fit') {
+        setZoom(1.35);
+      } else {
+        setFit();
+      }
+    }
+  }
+
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  if (img.complete) apply();
+  else img.addEventListener('load', apply);
+  window.addEventListener('resize', apply);
+})();
+</script>
+</body>
+</html>
