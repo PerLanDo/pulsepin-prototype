@@ -28,6 +28,7 @@
   --radius-md:16px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html{scroll-behavior:smooth}
 body{
   margin:0;
@@ -669,16 +670,42 @@ a:focus-visible,button:focus-visible{
   box-shadow:var(--shadow-md);
   padding:clamp(18px, 2vw, 26px);
 }
-.slides-grid{
-  display:grid;
-  grid-template-columns:minmax(0, 1.55fr) minmax(320px, 0.85fr);
-  gap:24px;
-  align-items:stretch;
-}
 .slide-stage-col{
+  max-width:1080px;
+  margin:0 auto;
   display:flex;
   flex-direction:column;
   gap:14px;
+}
+.slide-header-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.slide-header-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.slide-num-tag{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--teal-ink);
+  background:var(--mist);
+  padding:4px 11px;
+  border-radius:999px;
+}
+.slide-header-bar h3{
+  margin:0;
+  font-size:19px;
+  font-weight:800;
+  color:var(--slate);
+  line-height:1.2;
 }
 .slide-frame{
   position:relative;
@@ -752,90 +779,6 @@ a:focus-visible,button:focus-visible{
   gap:8px;
   flex-wrap:wrap;
 }
-.slide-notes-box{
-  background:var(--off);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:18px 20px;
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-.slide-meta-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-}
-.slide-num-tag{
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--teal-ink);
-}
-.slide-time-tag{
-  font-size:12px;
-  font-weight:700;
-  color:var(--slate);
-  background:var(--mist);
-  padding:3px 10px;
-  border-radius:999px;
-}
-.slide-notes-box h3{
-  margin:0;
-  font-size:21px;
-  font-weight:800;
-  color:var(--slate);
-  line-height:1.2;
-}
-.pill-toggle{
-  display:inline-flex;
-  gap:4px;
-  padding:3px;
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:10px;
-  align-self:flex-start;
-}
-.pill-toggle button{
-  border:0;
-  background:transparent;
-  color:var(--muted);
-  font-family:inherit;
-  font-size:12.5px;
-  font-weight:700;
-  padding:6px 12px;
-  border-radius:7px;
-  cursor:pointer;
-}
-.pill-toggle button[aria-pressed="true"]{
-  background:var(--slate);
-  color:#fff;
-}
-.slide-script-text{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:14px 16px;
-  font-size:15px;
-  line-height:1.6;
-  color:var(--ink);
-  flex:1;
-}
-.slide-script-text b{
-  color:var(--red-d);
-  font-weight:800;
-}
-.slide-tip-box{
-  font-size:13px;
-  color:var(--muted);
-  background:var(--mist);
-  border-radius:10px;
-  padding:10px 12px;
-}
-.slide-tip-box strong{color:var(--slate)}
 
 /* How It Works Section */
 .how-flow{
@@ -1272,7 +1215,7 @@ a:focus-visible,button:focus-visible{
 .qa-dot.s{background:var(--red)}
 
 @media (max-width:1079px){
-  .walkthrough-grid,.slides-grid,.qa-grid{grid-template-columns:1fr}
+  .walkthrough-grid,.qa-grid{grid-template-columns:1fr}
   .how-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:940px){
@@ -1429,42 +1372,32 @@ a:focus-visible,button:focus-visible{
       <div class="sec-head">
         <div>
           <div class="sec-kicker">Final Pitch Deck · 13 Main Slides</div>
-          <h2>Pitch Slides &amp; Speaker Script</h2>
-          <p class="sec-sub">Review every slide Perlan will present on stage—including the Slide 7 scenario animation—so the whole team stays aligned for Q&amp;A.</p>
+          <h2>Pitch Slides</h2>
+          <p class="sec-sub">Browse all 13 slides from the PulsePin pitch deck, including the Slide 7 scenario animation.</p>
         </div>
       </div>
 
       <div class="slides-panel">
-        <div class="slides-grid">
-          <div class="slide-stage-col">
-            <div class="slide-frame" id="slideFrame">
-              <img id="slideImg" src="assets/slides/slide-01.jpg" alt="Slide 1: Three lives">
-              <video id="slideVid" src="assets/slides/animation.mp4" controls playsinline preload="metadata" hidden></video>
-              <span class="slide-vid-badge" id="slideVidBadge" hidden>Slide 7 · Autoplay Scenario Animation (14s)</span>
-            </div>
-            <div class="slide-controls">
-              <div class="slide-dots" id="slideDots" aria-label="Jump to slide"></div>
-              <div class="slide-nav-btns">
-                <button type="button" class="btn btn-ghost" id="slideFsBtn">Full Screen</button>
-                <button type="button" class="btn btn-ghost" id="slidePrevBtn">← Prev</button>
-                <button type="button" class="btn btn-secondary" id="slideNextBtn">Next →</button>
-              </div>
+        <div class="slide-stage-col">
+          <div class="slide-header-bar">
+            <div class="slide-header-left">
+              <span class="slide-num-tag" id="slideNumTag">Slide 1 of 13</span>
+              <h3 id="slideTitle">Three lives</h3>
             </div>
           </div>
-
-          <aside class="slide-notes-box" aria-label="Slide script and notes">
-            <div class="slide-meta-row">
-              <span class="slide-num-tag" id="slideNumTag">Slide 1 of 13</span>
-              <span class="slide-time-tag" id="slideTimeTag">Target 17 s</span>
+          <div class="slide-frame" id="slideFrame">
+            <img id="slideImg" src="assets/slides/slide-01.jpg" alt="Slide 1: Three lives">
+            <video id="slideVid" src="assets/slides/animation.mp4" controls playsinline preload="metadata" hidden></video>
+            <span class="slide-vid-badge" id="slideVidBadge" hidden>Slide 7 · Scenario Animation (14s)</span>
+          </div>
+          <div class="slide-controls">
+            <div class="slide-dots" id="slideDots" aria-label="Jump to slide"></div>
+            <div class="slide-nav-btns">
+              <button type="button" class="btn btn-ghost" id="slideFsBtn">Full Screen</button>
+              <button type="button" class="btn btn-ghost" id="slidePrevBtn">← Prev</button>
+              <button type="button" class="btn btn-secondary" id="slideNextBtn">Next →</button>
             </div>
-            <h3 id="slideTitle">Three lives</h3>
-            <div class="pill-toggle" role="group" aria-label="Script view mode">
-              <button type="button" id="modeFullBtn" aria-pressed="true">Spoken Script</button>
-              <button type="button" id="modeCuesBtn" aria-pressed="false">Key Cues</button>
-            </div>
-            <div class="slide-script-text" id="slideScriptText"></div>
-            <div class="slide-tip-box" id="slideTipBox"></div>
-          </aside>
+          </div>
         </div>
       </div>
     </div>
@@ -1875,22 +1808,21 @@ a:focus-visible,button:focus-visible{
 /* Pitch Deck Slides Viewer */
 (() => {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
   const SLIDES = [
-    ["Three lives", 17, "10 PM. Someone follows Ana home. 3 AM. Joy, a nurse, walks to her car after her shift. A stranger is right behind her. 11:30 PM. A stranger breaks into Lolo Pedro's home and corners him. Same problem: they can't safely reach their phone.", "10 PM: **Ana**, followed · 3 AM: **Joy**, nurse, **stranger behind her** · 11:30 PM: **Lolo Pedro**, break-in, cornered · **Same problem: can't reach their phone**", "Pause after each time. Sets up the universal need across students, night-shift workers, and older adults."],
-    ["The problem", 16, "Taking out, unlocking and dialing a phone takes 10 to 15 seconds, and reaching for it can provoke the attacker. In 2025, police recorded over 16,000 rapes, robberies and assaults. That's 44 every day.", "**10–15 seconds** · reaching **provokes** · 2025: **16,000+** rapes, robberies, assaults · **44 every day**", "Source: PNP 2025 via GMA News (7,662 rapes + 3,645 robberies + 4,811 physical injuries = 16,118). 10–15 s is an estimate."],
-    ["Challenge", 6, "So: how might we let anyone call for help without touching their phone?", "**How might we** … call for help … **without touching their phone?**", "Frames the design challenge before introducing PulsePin."],
-    ["Solution", 9, "Meet PulsePin, a hidden panic button. One silent press, and your family sees your live location.", "**Meet PulsePin** · **hidden panic button** · **one silent press** · family sees **live location**", "Two form factors only: Carabiner Keychain and Silicone Bracelet (no ring)."],
-    ["How it works", 12, "Hold for two seconds. The phone stays silent. In under three seconds, your family gets your location, and calls 911 or the police in one tap.", "Hold **2 seconds** · phone **silent** · **under 3 seconds** · one tap: **911 or police**", "Under 3 seconds is the target for the alert leaving the phone. PulsePin never auto-dials police."],
-    ["Even without internet", 12, "Even without internet, your family still gets the alert as a text message. No data? Android texts from your own SIM. No signal? It sends when signal returns.", "**Even without internet** · alert as a **text message** · No data → **Android, your SIM** · No signal → sends **when it returns**", "If asked about iPhone in Q&A: iOS blocks silent background SMS, so it sends when data/signal returns (Backup Slide 17)."],
-    ["Animation", 14, "Ana holds her keychain for two seconds. Her phone stays dark in her bag. In under three seconds, her guardian sees where she is. One tap, and her guardian calls for help.", "**holds 2 s** · phone **dark in her bag** · **under 3 s**, guardian sees where she is · **one tap**, calls for help", "Press Play to watch the 14-second silent pitch animation that autoplays during the presentation."],
-    ["Target market", 7, "PulsePin is for anyone whose life may be at risk, from students to older adults.", "**Anyone at risk** · students → older adults", "Equal groups (students, night-shift workers, riders/drivers, solo travelers, older adults). Buyers: users, parents, schools, employers, LGUs."],
-    ["Competition", 9, "Other options make you grab your phone, cost more, or make noise. PulsePin costs ₱499, stays silent, and reaches your family by text.", "**Grab your phone, cost more, or noise** · PulsePin: **₱499, silent, by text**", "Compares against Phone SOS, Life360, invisaWear (₱7.5k–14.5k+), and She's Birdie (loud siren)."],
-    ["How we earn", 12, "Keychain ₱499, bracelet ₱599. The app is free. For ₱49 a month, PulsePin Plus adds extras. Schools, employers and LGUs can buy a license for their people.", "**₱499 / ₱599** · **app free** · **₱49** a month for Plus · schools, employers, LGUs **buy a license**", "Core safety (all 3 tiers, live tracking until resolved, 3 guardians, 1-tap calls) is always free."],
-    ["The ask", 9, "So support PulsePin. Help us fund our first devices, and partner with us if you are campus security, a barangay or an employer.", "**Support PulsePin** · help fund **first devices** · partner: **campus security, barangay, employer**", "No peso amounts in the main pitch; ₱280,000 seed budget & 200-unit pilot stay for Q&A (Backup Slide 23)."],
-    ["Team", 10, "We're three networking students solving a connectivity problem. I'm Perlan, on the app and the pitch. Shayne builds the alert network. Johary handles the device.", "**Three networking students** · me: **app and pitch** · Shayne: **alert network** · Johary: **the device**", "All BSIT Networks majors at MSU-IIT. Partner manufacturers handle hardware assembly and IP67 casing."],
-    ["Closing", 14, "This time, Ana, Joy and Lolo Pedro each hold one button, and their families already know where they are. Support PulsePin by HomeSafe Innovations. One press. Help is on the way. Thank you.", "**This time** … each hold **one button** · families **already know** · Support PulsePin · **One press. Help is on the way.** Thank you.", "Callbacks to Slide 1 and closes with the tagline before opening the floor to team Q&A."]
+    "Three lives",
+    "The problem",
+    "Challenge",
+    "Solution",
+    "How it works",
+    "Even without internet",
+    "Animation",
+    "Target market",
+    "Competition",
+    "How we earn",
+    "The ask",
+    "Team",
+    "Closing"
   ];
 
   const img = document.getElementById('slideImg');
@@ -1899,25 +1831,19 @@ a:focus-visible,button:focus-visible{
   const frame = document.getElementById('slideFrame');
   const dotsWrap = document.getElementById('slideDots');
   const numTag = document.getElementById('slideNumTag');
-  const timeTag = document.getElementById('slideTimeTag');
   const titleEl = document.getElementById('slideTitle');
-  const scriptEl = document.getElementById('slideScriptText');
-  const tipEl = document.getElementById('slideTipBox');
-  const modeFullBtn = document.getElementById('modeFullBtn');
-  const modeCuesBtn = document.getElementById('modeCuesBtn');
   const prevBtn = document.getElementById('slidePrevBtn');
   const nextBtn = document.getElementById('slideNextBtn');
   const fsBtn = document.getElementById('slideFsBtn');
   if (!img || !dotsWrap) return;
 
   let idx = 0;
-  let scriptMode = 'full';
 
   function render() {
-    const s = SLIDES[idx];
+    const title = SLIDES[idx];
     const isVid = idx === 6;
     img.src = 'assets/slides/slide-' + String(idx + 1).padStart(2, '0') + '.jpg';
-    img.alt = 'Slide ' + (idx + 1) + ': ' + s[0];
+    img.alt = 'Slide ' + (idx + 1) + ': ' + title;
     img.hidden = isVid;
     vid.hidden = !isVid;
     vidBadge.hidden = !isVid;
@@ -1928,13 +1854,10 @@ a:focus-visible,button:focus-visible{
     }
 
     numTag.textContent = 'Slide ' + (idx + 1) + ' of ' + SLIDES.length;
-    timeTag.textContent = 'Target ' + s[1] + ' s';
-    titleEl.textContent = s[0];
-    scriptEl.innerHTML = scriptMode === 'full' ? esc(s[2]) : bold(s[3]);
-    tipEl.innerHTML = '<strong>Context for Q&amp;A:</strong> ' + esc(s[4]);
+    titleEl.textContent = title;
 
     dotsWrap.innerHTML = SLIDES.map((sl, i) =>
-      `<button type="button" class="slide-dot${i === idx ? ' active' : ''}" data-i="${i}" title="Slide ${i + 1}: ${esc(sl[0])}" aria-label="Slide ${i + 1}: ${esc(sl[0])}">${i + 1}</button>`
+      `<button type="button" class="slide-dot${i === idx ? ' active' : ''}" data-i="${i}" title="Slide ${i + 1}: ${esc(sl)}" aria-label="Slide ${i + 1}: ${esc(sl)}">${i + 1}</button>`
     ).join('');
     prevBtn.disabled = idx === 0;
     nextBtn.disabled = idx === SLIDES.length - 1;
@@ -1949,19 +1872,6 @@ a:focus-visible,button:focus-visible{
 
   prevBtn.addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
   nextBtn.addEventListener('click', () => { if (idx < SLIDES.length - 1) { idx++; render(); } });
-
-  modeFullBtn.addEventListener('click', () => {
-    scriptMode = 'full';
-    modeFullBtn.setAttribute('aria-pressed', 'true');
-    modeCuesBtn.setAttribute('aria-pressed', 'false');
-    render();
-  });
-  modeCuesBtn.addEventListener('click', () => {
-    scriptMode = 'cues';
-    modeFullBtn.setAttribute('aria-pressed', 'false');
-    modeCuesBtn.setAttribute('aria-pressed', 'true');
-    render();
-  });
 
   fsBtn.addEventListener('click', () => {
     if (!document.fullscreenElement && frame.requestFullscreen) {
