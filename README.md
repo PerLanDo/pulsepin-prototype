@@ -17,7 +17,7 @@ Live showcase for **PulsePin** (*Silent SOS Location Alert*) by **HomeSafe Innov
 | `assets/slides/` | Exported 13 main pitch slides (`slide-01.jpg`–`slide-13.jpg`) and Slide 7 scenario animation (`animation.mp4`) |
 | `assets/pulsepin-walkthrough.mp4` | Complete 1:46 narrated product walkthrough video with Kokoro voice-over, captions, and sound cues |
 | `assets/walkthrough-poster.jpg` | 16:9 poster thumbnail for the walkthrough video |
-| `assets/theme.js` | Shared light/dark theme switch used by the hub, brand book and BMC viewer. Follows the device setting until a visitor picks a theme with the moon/sun button, then remembers it (`localStorage` key `pp-theme`) |
+| `assets/theme.js` | Shared light/dark theme switch used by the hub, brand book and BMC viewer. Opens in light mode; the moon/sun button switches to dark and the choice is remembered (`localStorage` key `pp-theme`) |
 | `assets/` | Product mockups, 3D renders, and Business Model Canvas PNG & PDF |
 
 *Concept & pitch stage prototypes — specifications, timing, and unit figures are targets or estimates.*

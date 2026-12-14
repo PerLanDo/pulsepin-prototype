@@ -3,12 +3,12 @@
 (function () {
   var KEY = 'pp-theme';
   var root = document.documentElement;
-  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
   function saved() {
     try { var v = localStorage.getItem(KEY); return v === 'dark' || v === 'light' ? v : null; } catch (e) { return null; }
   }
-  function system() { return mq && mq.matches ? 'dark' : 'light'; }
+  // Light is the default; dark only when the visitor has chosen it with the toggle.
+  function system() { return 'light'; }
 
   function apply(theme) {
     root.setAttribute('data-theme', theme);
@@ -24,12 +24,6 @@
   }
 
   apply(saved() || system());
-
-  // Follow the OS setting until the visitor picks a theme themselves.
-  if (mq) {
-    var onChange = function () { if (!saved()) apply(system()); };
-    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
-  }
 
   // Keep several open tabs in step.
   window.addEventListener('storage', function (e) { if (e.key === KEY) apply(saved() || system()); });
