@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F7FA">
+<script src="assets/theme.js"></script>
 <title>PulsePin · Prototypes, Pitch Slides, How It Works &amp; Q&amp;A Practice</title>
 <meta name="description" content="PulsePin (HomeSafe Innovations) — Interactive 3D Hardware Prototype, Clickable App & Partner Responder Prototype, Pitch Slides, How It Works Guide, Team Q&A Practice, Narrated Walkthrough, and Business Model Canvas for ENT101 at MSU-IIT.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 5C19.5 5 11 14.3 11 26c0 14.5 21 33 21 33s21-18.5 21-33C53 14.3 44.5 5 32 5z' fill='%232B4C67' stroke='%237EC3C8' stroke-width='3'/%3E%3Ccircle cx='32' cy='26' r='12' fill='%23fff'/%3E%3Cpath d='M3 26h20l3-7 4 15 4-12 2 4h25' fill='none' stroke='%23FF4F5E' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -21,12 +23,99 @@
   --off:#F7F7FA;
   --ink:#17293A;
   --muted:#4E6172;
-  --line:rgba(43,76,103,.14);
-  --shadow-sm:0 8px 24px rgba(23,41,58,.06);
-  --shadow-md:0 18px 44px rgba(23,41,58,.09);
+  --line:rgba(var(--line-rgb),.14);
+  --shadow-sm:0 8px 24px rgba(var(--shadow-rgb),.06);
+  --shadow-md:0 18px 44px rgba(var(--shadow-rgb),.09);
   --radius-lg:22px;
   --radius-md:16px;
 }
+:root{
+  color-scheme:light;
+  --heading:#2B4C67;
+  --surface:#fff;
+  --surface-2:#F1F6F8;
+  --nav-bg:rgba(247,247,250,.94);
+  --card-media:#efefed;
+  --flow-bg:linear-gradient(180deg,#EBF5F6 0%,#F7F7FA 100%);
+  --highlight-bg:linear-gradient(180deg,#FFF8F9 0%,#FFFFFF 100%);
+  --frame:#F7F7FA;
+  --red-soft:#FFF7F8;
+  --red-ink:#C82336;
+  --dot:#C6D4DC;
+  --deep:#17293A;
+  --line-rgb:43,76,103;
+  --shadow-rgb:23,41,58;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --slate:#2F5677;
+  --slate-d:#244762;
+  --heading:#D6E6F2;
+  --ink:#E4ECF2;
+  --muted:#9FB2C2;
+  --teal-ink:#8FD3D8;
+  --mist:#16313A;
+  --off:#0D1821;
+  --surface:#132330;
+  --surface-2:#182B3A;
+  --nav-bg:rgba(13,24,33,.9);
+  --card-media:#1A2C3A;
+  --flow-bg:linear-gradient(180deg,#132A33 0%,#0F1E29 100%);
+  --highlight-bg:linear-gradient(180deg,#2A1A22 0%,#132330 100%);
+  --frame:#0B151D;
+  --red-soft:#2A161C;
+  --red-ink:#FF8590;
+  --dot:#3A5165;
+  --deep:#08121A;
+  --line-rgb:150,186,212;
+  --line:rgba(150,186,212,.16);
+  --shadow-rgb:0,0,0;
+  --shadow-sm:0 8px 24px rgba(0,0,0,.28);
+  --shadow-md:0 18px 44px rgba(0,0,0,.38);
+}
+html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{transition:none !important}
+html[data-theme="dark"] .hero-media img,
+html[data-theme="dark"] .card-media img,
+html[data-theme="dark"] .bmc-frame img{filter:brightness(.92)}
+html[data-theme="dark"] .flow-box.dark{border-color:rgba(150,186,212,.22)}
+html[data-theme="dark"] .btn-primary{box-shadow:0 8px 22px rgba(255,79,94,.18)}
+html[data-theme="dark"] .bmc-frame{background:#F7F7FA}
+
+/* Theme toggle */
+.nav-tools{display:flex;align-items:center;gap:8px}
+.theme-toggle{
+  width:40px;height:40px;flex:none;
+  display:inline-grid;place-items:center;
+  border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--heading);
+  cursor:pointer;padding:0;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.theme-toggle:hover{background:var(--mist)}
+.theme-toggle svg{width:19px;height:19px}
+.theme-toggle .i-sun{display:none}
+html[data-theme="dark"] .theme-toggle .i-sun{display:block}
+html[data-theme="dark"] .theme-toggle .i-moon{display:none}
+.nav-links a.nav-brandbook{color:var(--red-ink)}
+
+/* Brand book teaser */
+.bb-teaser{
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);
+  align-items:center;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:clamp(20px,2.6vw,36px);
+}
+.bb-teaser h3{margin:0 0 8px;font-size:clamp(20px,1.8vw,26px);color:var(--heading);letter-spacing:-.02em}
+.bb-teaser p{margin:0 0 18px;color:var(--muted)}
+.bb-swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.bb-sw{border-radius:14px;border:1px solid var(--line);overflow:hidden;background:var(--surface)}
+.bb-sw i{display:block;height:74px}
+.bb-sw span{display:block;padding:8px 10px;font-size:11.5px;font-weight:700;color:var(--heading);line-height:1.3}
+.bb-sw small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.bb-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.bb-list li{padding:6px 12px;border-radius:999px;background:var(--mist);color:var(--teal-ink);font-size:12.5px;font-weight:700}
+@media (max-width:940px){.bb-teaser{grid-template-columns:1fr}}
+@media (max-width:640px){.bb-swatches{grid-template-columns:repeat(3,minmax(0,1fr))}.theme-toggle{width:38px;height:38px}.nav-tools{min-width:0;width:100%}.nav-tools .nav-links{flex:1 1 auto;min-width:0}}
+
 *{box-sizing:border-box}
 [hidden]{display:none !important}
 html{scroll-behavior:smooth}
@@ -54,7 +143,7 @@ a:focus-visible,button:focus-visible{
   position:sticky;
   top:0;
   z-index:40;
-  background:rgba(247,247,250,.94);
+  background:var(--nav-bg);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
 }
@@ -70,7 +159,7 @@ a:focus-visible,button:focus-visible{
   align-items:center;
   gap:12px;
   text-decoration:none;
-  color:var(--slate);
+  color:var(--heading);
 }
 .brand svg{
   width:36px;
@@ -86,7 +175,7 @@ a:focus-visible,button:focus-visible{
   font-size:18px;
   font-weight:800;
   letter-spacing:-.02em;
-  color:var(--slate);
+  color:var(--heading);
 }
 .brand-sub{
   font-size:10.5px;
@@ -107,7 +196,7 @@ a:focus-visible,button:focus-visible{
   text-decoration:none;
   font-size:13.5px;
   font-weight:700;
-  color:var(--slate);
+  color:var(--heading);
   transition:background-color .15s ease,color .15s ease;
 }
 .nav-links a:hover{
@@ -148,12 +237,12 @@ a:focus-visible,button:focus-visible{
   background:var(--slate-d);
 }
 .btn-ghost{
-  background:#fff;
-  color:var(--slate);
+  background:var(--surface);
+  color:var(--heading);
   border-color:var(--line);
 }
 .btn-ghost:hover{
-  border-color:rgba(43,76,103,.38);
+  border-color:rgba(var(--line-rgb),.38);
   background:var(--mist);
 }
 
@@ -180,8 +269,8 @@ a:focus-visible,button:focus-visible{
   padding:6px 13px;
   border-radius:999px;
   background:var(--mist);
-  border:1px solid rgba(43,76,103,.16);
-  color:var(--slate);
+  border:1px solid rgba(var(--line-rgb),.16);
+  color:var(--heading);
   font-size:12px;
   font-weight:700;
   letter-spacing:.03em;
@@ -198,7 +287,7 @@ a:focus-visible,button:focus-visible{
   font-weight:800;
   line-height:1.10;
   letter-spacing:-.025em;
-  color:var(--slate);
+  color:var(--heading);
 }
 .tagline{
   margin:0 0 14px;
@@ -221,7 +310,7 @@ a:focus-visible,button:focus-visible{
 }
 .hero-media{
   background:var(--mist);
-  border:1px solid rgba(43,76,103,.12);
+  border:1px solid rgba(var(--line-rgb),.12);
   border-radius:var(--radius-lg);
   padding:clamp(20px, 2.4vw, 34px);
   box-shadow:var(--shadow-sm);
@@ -242,7 +331,7 @@ a:focus-visible,button:focus-visible{
   margin-top:14px;
   font-size:13px;
   font-weight:600;
-  color:var(--slate);
+  color:var(--heading);
 }
 
 /* Section heads */
@@ -270,7 +359,7 @@ a:focus-visible,button:focus-visible{
   font-size:clamp(22px,2.2vw,30px);
   font-weight:800;
   letter-spacing:-.02em;
-  color:var(--slate);
+  color:var(--heading);
 }
 .sec-sub{
   margin:4px 0 0;
@@ -285,7 +374,7 @@ a:focus-visible,button:focus-visible{
   gap:clamp(18px, 2vw, 28px);
 }
 .card{
-  background:#fff;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:var(--radius-lg);
   box-shadow:var(--shadow-sm);
@@ -296,7 +385,7 @@ a:focus-visible,button:focus-visible{
 .card-media{
   aspect-ratio:16/9;
   width:100%;
-  background:#efefed;
+  background:var(--card-media);
   border-bottom:1px solid var(--line);
   overflow:hidden;
   position:relative;
@@ -308,7 +397,7 @@ a:focus-visible,button:focus-visible{
   display:block;
 }
 .flow-diagram{
-  background:linear-gradient(180deg,#EBF5F6 0%,#F7F7FA 100%);
+  background:var(--flow-bg);
   padding:clamp(16px, 2vw, 26px);
   display:flex;
   flex-direction:column;
@@ -320,7 +409,7 @@ a:focus-visible,button:focus-visible{
   font-weight:800;
   letter-spacing:.12em;
   text-transform:uppercase;
-  color:var(--slate);
+  color:var(--heading);
   text-align:center;
 }
 .flow-steps{
@@ -330,18 +419,18 @@ a:focus-visible,button:focus-visible{
   gap:10px;
 }
 .flow-box{
-  background:#fff;
-  border:1px solid rgba(43,76,103,.15);
+  background:var(--surface);
+  border:1px solid rgba(var(--line-rgb),.15);
   border-radius:14px;
   padding:14px 12px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
   gap:7px;
-  box-shadow:0 6px 16px rgba(23,41,58,.05);
+  box-shadow:0 6px 16px rgba(var(--shadow-rgb),.05);
 }
 .flow-box.dark{
-  background:#17293A;
+  background:var(--deep);
   color:#F7F7FA;
   border-color:#263D52;
 }
@@ -359,8 +448,8 @@ a:focus-visible,button:focus-visible{
   border-radius:999px;
 }
 .flow-badge.dark{background:rgba(126,195,200,.18);color:var(--teal)}
-.flow-badge.red{background:rgba(255,79,94,.14);color:#C82336}
-.flow-badge.slate{background:var(--mist);color:var(--slate)}
+.flow-badge.red{background:rgba(255,79,94,.14);color:var(--red-ink)}
+.flow-badge.slate{background:var(--mist);color:var(--heading)}
 .flow-box strong{
   font-size:13.5px;
   font-weight:800;
@@ -377,7 +466,7 @@ a:focus-visible,button:focus-visible{
   justify-content:center;
   font-size:17px;
   font-weight:800;
-  color:var(--slate);
+  color:var(--heading);
   opacity:.65;
 }
 .card-body{
@@ -398,7 +487,7 @@ a:focus-visible,button:focus-visible{
   margin:0 0 8px;
   font-size:21px;
   font-weight:800;
-  color:var(--slate);
+  color:var(--heading);
   letter-spacing:-.01em;
 }
 .card-body p{
@@ -415,7 +504,7 @@ a:focus-visible,button:focus-visible{
 .chip{
   font-size:11.5px;
   font-weight:700;
-  color:var(--slate);
+  color:var(--heading);
   background:var(--off);
   border:1px solid var(--line);
   padding:4px 10px;
@@ -430,7 +519,7 @@ a:focus-visible,button:focus-visible{
 
 /* Complete Walkthrough Video + Chapters */
 .walkthrough-panel{
-  background:#fff;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:var(--radius-lg);
   box-shadow:var(--shadow-md);
@@ -487,7 +576,7 @@ a:focus-visible,button:focus-visible{
 .chapters-head strong{
   font-size:13.5px;
   font-weight:800;
-  color:var(--slate);
+  color:var(--heading);
 }
 .chapters-head span{
   font-size:11.5px;
@@ -503,7 +592,7 @@ a:focus-visible,button:focus-visible{
 .chapter-btn{
   width:100%;
   text-align:left;
-  background:#fff;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:11px;
   padding:9px 11px;
@@ -516,7 +605,7 @@ a:focus-visible,button:focus-visible{
   transition:border-color .15s ease,background-color .15s ease,transform .1s ease;
 }
 .chapter-btn:hover{
-  border-color:rgba(43,76,103,.38);
+  border-color:rgba(var(--line-rgb),.38);
   background:var(--mist);
 }
 .chapter-btn:active{transform:translateY(1px)}
@@ -532,7 +621,7 @@ a:focus-visible,button:focus-visible{
   padding:4px 8px;
   border-radius:7px;
   background:var(--mist);
-  color:var(--slate);
+  color:var(--heading);
   min-width:46px;
   text-align:center;
 }
@@ -548,7 +637,7 @@ a:focus-visible,button:focus-visible{
   font-size:13px;
   font-weight:800;
   line-height:1.2;
-  color:var(--slate);
+  color:var(--heading);
 }
 .chapter-btn.active .ch-title{
   color:#fff;
@@ -568,7 +657,7 @@ a:focus-visible,button:focus-visible{
 
 /* BMC Section */
 .bmc-panel{
-  background:#fff;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:var(--radius-lg);
   box-shadow:var(--shadow-md);
@@ -618,7 +707,7 @@ a:focus-visible,button:focus-visible{
   gap:clamp(14px, 1.8vw, 24px);
 }
 .fact-card{
-  background:#fff;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:var(--radius-md);
   padding:20px 22px;
@@ -628,7 +717,7 @@ a:focus-visible,button:focus-visible{
   display:block;
   font-size:15.5px;
   font-weight:800;
-  color:var(--slate);
+  color:var(--heading);
   margin-bottom:6px;
 }
 .fact-card p{
@@ -640,7 +729,7 @@ a:focus-visible,button:focus-visible{
 /* Footer */
 .site-footer{
   margin-top:20px;
-  background:#fff;
+  background:var(--surface);
   border-top:1px solid var(--line);
   padding:26px 0 32px;
 }
@@ -653,7 +742,7 @@ a:focus-visible,button:focus-visible{
   font-size:13.5px;
   color:var(--muted);
 }
-.footer-grid strong{color:var(--slate)}
+.footer-grid strong{color:var(--heading)}
 .disclaimer{
   margin-top:12px;
   padding-top:12px;
@@ -664,7 +753,7 @@ a:focus-visible,button:focus-visible{
 
 /* Pitch Slides Viewer */
 .slides-panel{
-  background:#fff;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:var(--radius-lg);
   box-shadow:var(--shadow-md);
@@ -704,7 +793,7 @@ a:focus-visible,button:focus-visible{
   margin:0;
   font-size:19px;
   font-weight:800;
-  color:var(--slate);
+  color:var(--heading);
   line-height:1.2;
 }
 .slide-frame{
@@ -713,7 +802,7 @@ a:focus-visible,button:focus-visible{
   width:100%;
   border-radius:16px;
   overflow:hidden;
-  background:#F7F7FA;
+  background:var(--frame);
   border:1px solid var(--line);
 }
 .slide-frame img,
@@ -724,13 +813,13 @@ a:focus-visible,button:focus-visible{
   height:100%;
   display:block;
   object-fit:contain;
-  background:#F7F7FA;
+  background:var(--frame);
 }
 .slide-vid-badge{
   position:absolute;
   left:12px;
   top:12px;
-  background:rgba(43,76,103,.9);
+  background:rgba(43,76,103,.92);
   color:#fff;
   font-size:11.5px;
   font-weight:700;
@@ -757,7 +846,7 @@ a:focus-visible,button:focus-visible{
   border-radius:999px;
   border:1px solid var(--line);
   background:var(--off);
-  color:var(--slate);
+  color:var(--heading);
   font-family:inherit;
   font-size:12px;
   font-weight:800;
@@ -766,7 +855,7 @@ a:focus-visible,button:focus-visible{
 }
 .slide-dot:hover{
   background:var(--mist);
-  border-color:rgba(43,76,103,.38);
+  border-color:rgba(var(--line-rgb),.38);
 }
 .slide-dot.active{
   background:var(--slate);
@@ -788,7 +877,7 @@ a:focus-visible,button:focus-visible{
   margin-bottom:16px;
 }
 .how-step{
-  background:#fff;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:var(--radius-md);
   padding:18px 16px;
@@ -799,13 +888,13 @@ a:focus-visible,button:focus-visible{
 }
 .how-step.highlight{
   border-color:rgba(255,79,94,.45);
-  background:linear-gradient(180deg,#FFF8F9 0%,#FFFFFF 100%);
+  background:var(--highlight-bg);
 }
 .how-step-num{
   font-size:24px;
   font-weight:800;
   letter-spacing:-.02em;
-  color:var(--slate);
+  color:var(--heading);
   line-height:1.1;
 }
 .how-step.highlight .how-step-num{color:var(--red)}
@@ -813,7 +902,7 @@ a:focus-visible,button:focus-visible{
   margin:2px 0 0;
   font-size:15.5px;
   font-weight:800;
-  color:var(--slate);
+  color:var(--heading);
 }
 .how-step p{
   margin:0;
@@ -829,7 +918,7 @@ a:focus-visible,button:focus-visible{
 }
 .tier-card{
   background:var(--mist);
-  border:1px solid rgba(43,76,103,.15);
+  border:1px solid rgba(var(--line-rgb),.15);
   border-radius:var(--radius-md);
   padding:16px 18px;
 }
@@ -837,7 +926,7 @@ a:focus-visible,button:focus-visible{
   display:block;
   font-size:14.5px;
   font-weight:800;
-  color:var(--slate);
+  color:var(--heading);
   margin-bottom:4px;
 }
 .tier-card p{
@@ -853,7 +942,7 @@ a:focus-visible,button:focus-visible{
   margin-bottom:20px;
 }
 .info-panel{
-  background:#fff;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:var(--radius-lg);
   padding:22px 24px;
@@ -863,7 +952,7 @@ a:focus-visible,button:focus-visible{
   margin:0 0 12px;
   font-size:18px;
   font-weight:800;
-  color:var(--slate);
+  color:var(--heading);
 }
 .info-panel p{
   margin:0 0 10px;
@@ -892,14 +981,14 @@ a:focus-visible,button:focus-visible{
 }
 .spec-table thead th{
   border-top:0;
-  color:var(--slate);
+  color:var(--heading);
   font-weight:800;
   font-size:12.5px;
   text-transform:uppercase;
   letter-spacing:.05em;
 }
 .spec-table tbody th{
-  color:var(--slate);
+  color:var(--heading);
   font-weight:700;
   white-space:nowrap;
 }
@@ -910,7 +999,7 @@ a:focus-visible,button:focus-visible{
   margin-bottom:20px;
 }
 .num-tile{
-  background:#fff;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:14px;
   padding:14px 16px;
@@ -920,7 +1009,7 @@ a:focus-visible,button:focus-visible{
   display:block;
   font-size:21px;
   font-weight:800;
-  color:var(--slate);
+  color:var(--heading);
   letter-spacing:-.02em;
   line-height:1.15;
   margin-bottom:4px;
@@ -932,7 +1021,7 @@ a:focus-visible,button:focus-visible{
   line-height:1.35;
 }
 .never-say-panel{
-  background:#FFF7F8;
+  background:var(--red-soft);
   border:1px solid rgba(255,79,94,.32);
   border-radius:var(--radius-lg);
   padding:20px 24px;
@@ -941,7 +1030,7 @@ a:focus-visible,button:focus-visible{
   margin:0 0 10px;
   font-size:17px;
   font-weight:800;
-  color:#B42333;
+  color:var(--red-ink);
 }
 .never-say-list{
   margin:0;
@@ -978,8 +1067,8 @@ a:focus-visible,button:focus-visible{
   padding:0 13px;
   border-radius:999px;
   border:1px solid var(--line);
-  background:#fff;
-  color:var(--slate);
+  background:var(--surface);
+  color:var(--heading);
   font-family:inherit;
   font-size:12.5px;
   font-weight:700;
@@ -988,7 +1077,7 @@ a:focus-visible,button:focus-visible{
 }
 .filter-btn:hover{
   background:var(--mist);
-  border-color:rgba(43,76,103,.38);
+  border-color:rgba(var(--line-rgb),.38);
 }
 .filter-btn[aria-pressed="true"]{
   background:var(--slate);
@@ -1002,7 +1091,7 @@ a:focus-visible,button:focus-visible{
   align-items:start;
 }
 .qa-card{
-  background:#fff;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:var(--radius-lg);
   box-shadow:var(--shadow-md);
@@ -1031,11 +1120,11 @@ a:focus-visible,button:focus-visible{
   padding:4px 10px;
   border-radius:999px;
   background:var(--mist);
-  color:var(--slate);
+  color:var(--heading);
 }
 .qa-badge.curve{
   background:rgba(255,79,94,.13);
-  color:#C82336;
+  color:var(--red-ink);
 }
 .qa-badge.lead{
   background:var(--off);
@@ -1052,7 +1141,7 @@ a:focus-visible,button:focus-visible{
   font-size:clamp(21px, 2.1vw, 29px);
   font-weight:800;
   line-height:1.22;
-  color:var(--slate);
+  color:var(--heading);
   letter-spacing:-.02em;
 }
 .qa-timer-wrap{
@@ -1086,7 +1175,7 @@ a:focus-visible,button:focus-visible{
 .qa-timer-btn{
   border:1px solid var(--line);
   background:var(--off);
-  color:var(--slate);
+  color:var(--heading);
   font-family:inherit;
   font-size:12px;
   font-weight:700;
@@ -1106,7 +1195,7 @@ a:focus-visible,button:focus-visible{
   padding-left:20px;
   font-size:14.5px;
   font-weight:700;
-  color:var(--slate);
+  color:var(--heading);
 }
 .qa-answer li{margin-bottom:4px}
 .qa-answer p{
@@ -1124,7 +1213,7 @@ a:focus-visible,button:focus-visible{
   padding-top:6px;
 }
 .qa-sidebar{
-  background:#fff;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:var(--radius-lg);
   box-shadow:var(--shadow-sm);
@@ -1152,7 +1241,7 @@ a:focus-visible,button:focus-visible{
   display:block;
   font-size:22px;
   font-weight:800;
-  color:var(--slate);
+  color:var(--heading);
   line-height:1.1;
   margin-bottom:2px;
 }
@@ -1169,7 +1258,7 @@ a:focus-visible,button:focus-visible{
 }
 .qa-search:focus{
   outline:2px solid var(--teal);
-  background:#fff;
+  background:var(--surface);
 }
 .qa-list{
   list-style:none;
@@ -1196,12 +1285,12 @@ a:focus-visible,button:focus-visible{
 }
 .qa-list li button:hover{
   background:var(--off);
-  color:var(--slate);
+  color:var(--heading);
 }
 .qa-list li button.active{
   background:var(--mist);
   font-weight:700;
-  color:var(--slate);
+  color:var(--heading);
 }
 .qa-dot{
   width:9px;
@@ -1209,7 +1298,7 @@ a:focus-visible,button:focus-visible{
   border-radius:50%;
   flex:none;
   margin-top:5px;
-  background:#C6D4DC;
+  background:var(--dot);
 }
 .qa-dot.g{background:#2A9D8F}
 .qa-dot.s{background:var(--red)}
@@ -1250,6 +1339,7 @@ a:focus-visible,button:focus-visible{
         <span class="brand-sub">SILENT SOS LOCATION ALERT</span>
       </div>
     </a>
+    <div class="nav-tools">
     <nav class="nav-links" aria-label="Page sections">
       <a href="#prototypes">Prototypes</a>
       <a href="#slides">Pitch Slides</a>
@@ -1257,7 +1347,13 @@ a:focus-visible,button:focus-visible{
       <a href="#qa-practice">Q&amp;A Practice</a>
       <a href="#video">Walkthrough</a>
       <a href="#bmc">BMC</a>
+      <a href="#brand" class="nav-brandbook">Brand Book</a>
     </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -1735,6 +1831,37 @@ a:focus-visible,button:focus-visible{
           <img src="assets/bmc.png" alt="PulsePin Business Model Canvas — HomeSafe Innovations">
           <span class="bmc-hint">Click to open zoomable viewer</span>
         </a>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="brand">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Identity</div>
+          <h2>PulsePin Brand Book</h2>
+          <p class="sec-sub">Logo, colours, type, voice and UI rules in one place, in light and dark.</p>
+        </div>
+        <div class="bmc-actions">
+          <a href="brand-book.html" class="btn btn-primary">Open the Brand Book</a>
+        </div>
+      </div>
+      <div class="bb-teaser">
+        <div>
+          <h3>Calm, not scary. Silent, not hidden from help.</h3>
+          <p>The brand book explains what the pin, the pulse and the teal outline mean, which colour does which job, how to set type, and the words we never use.</p>
+          <ul class="bb-list">
+            <li>Logo &amp; clear space</li><li>Colour roles</li><li>Typography</li><li>Voice &amp; never-say</li><li>UI components</li><li>Dark mode</li>
+          </ul>
+          <a href="brand-book.html" class="btn btn-ghost">Read the guidelines →</a>
+        </div>
+        <div class="bb-swatches" aria-label="Brand colours">
+          <div class="bb-sw"><i style="background:#2B4C67"></i><span>Slate Blue<small>#2B4C67</small></span></div>
+          <div class="bb-sw"><i style="background:#FF4F5E"></i><span>Signal Red<small>#FF4F5E</small></span></div>
+          <div class="bb-sw"><i style="background:#7EC3C8"></i><span>Aqua Teal<small>#7EC3C8</small></span></div>
+          <div class="bb-sw"><i style="background:#E3F1F2"></i><span>Mist<small>#E3F1F2</small></span></div>
+          <div class="bb-sw"><i style="background:#F7F7FA"></i><span>Off-White<small>#F7F7FA</small></span></div>
+        </div>
       </div>
     </div>
   </section>

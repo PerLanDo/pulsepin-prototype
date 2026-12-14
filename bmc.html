@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#F7F7FA">
+<script src="assets/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PulsePin · Business Model Canvas</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 5C19.5 5 11 14.3 11 26c0 14.5 21 33 21 33s21-18.5 21-33C53 14.3 44.5 5 32 5z' fill='%232B4C67' stroke='%237EC3C8' stroke-width='3'/%3E%3Ccircle cx='32' cy='26' r='12' fill='%23fff'/%3E%3Cpath d='M3 26h20l3-7 4 15 4-12 2 4h25' fill='none' stroke='%23FF4F5E' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -39,7 +41,7 @@ body{
   position:sticky;
   top:0;
   z-index:30;
-  background:rgba(255,255,255,.94);
+  background:var(--nav-bg);
   backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
 }
@@ -65,7 +67,7 @@ body{
   align-items:center;
   gap:10px;
   text-decoration:none;
-  color:var(--slate);
+  color:var(--heading);
 }
 .brand-mark svg{
   width:32px;
@@ -80,7 +82,7 @@ body{
 .brand-title strong{
   font-size:15.5px;
   font-weight:800;
-  color:var(--slate);
+  color:var(--heading);
   letter-spacing:-.01em;
 }
 .brand-title span{
@@ -97,8 +99,8 @@ body{
   padding:0 13px;
   border-radius:999px;
   border:1px solid var(--line);
-  background:#fff;
-  color:var(--slate);
+  background:var(--surface);
+  color:var(--heading);
   font-family:inherit;
   font-size:12.5px;
   font-weight:700;
@@ -107,7 +109,7 @@ body{
   transition:border-color .15s ease,background-color .15s ease,color .15s ease,transform .12s ease;
 }
 .pill-link:hover,.ctrl-btn:hover{
-  border-color:rgba(43,76,103,.42);
+  border-color:var(--line-strong);
   background:var(--mist);
 }
 .ctrl-btn:active,.pill-link:active{transform:translateY(1px)}
@@ -154,7 +156,7 @@ body{
   background:transparent;
 }
 .zoom-bar .ctrl-btn:hover{
-  background:#fff;
+  background:var(--surface);
   border-color:var(--line);
 }
 .zoom-bar .ctrl-btn[aria-pressed="true"]{
@@ -168,7 +170,7 @@ body{
   font-size:12px;
   font-weight:700;
   font-variant-numeric:tabular-nums;
-  color:var(--slate);
+  color:var(--heading);
   padding:0 4px;
 }
 .viewer-wrap{
@@ -191,14 +193,14 @@ body{
   font-size:12.5px;
   color:var(--muted);
 }
-.hint-row b{color:var(--slate)}
+.hint-row b{color:var(--heading)}
 .canvas-stage{
   flex:1;
   width:100%;
   max-width:none;
   width:100%;
   margin:0 auto;
-  background:#fff;
+  background:var(--surface);
   border:1px solid var(--line);
   border-radius:18px;
   box-shadow:var(--shadow);
@@ -231,7 +233,7 @@ body{
 .canvas-stage.panning img{cursor:grabbing}
 .footer{
   border-top:1px solid var(--line);
-  background:#fff;
+  background:var(--surface);
   padding:14px 20px;
   font-size:12.5px;
   color:var(--muted);
@@ -246,13 +248,27 @@ body{
   gap:12px;
   flex-wrap:wrap;
 }
-.footer strong{color:var(--slate)}
+.footer strong{color:var(--heading)}
 @media (max-width:840px){
   .topbar-inner{padding:10px 14px}
   .viewer-wrap{padding:12px 14px}
   .canvas-stage{padding:10px;border-radius:14px}
   .switcher{display:none}
 }
+
+:root{color-scheme:light;--heading:#2B4C67;--surface:#fff;--nav-bg:rgba(255,255,255,.94);--line-strong:rgba(43,76,103,.42)}
+html[data-theme="dark"]{
+  color-scheme:dark;--slate:#2F5677;--heading:#D6E6F2;--ink:#E4ECF2;--muted:#9FB2C2;--mist:#16313A;--off:#0D1821;
+  --surface:#132330;--nav-bg:rgba(13,24,33,.9);--line:rgba(150,186,212,.16);--line-strong:rgba(150,186,212,.45);
+  --shadow:0 16px 42px rgba(0,0,0,.4);
+}
+html.theme-switching *{transition:none !important}
+.theme-toggle{width:36px;height:36px;padding:0;display:inline-grid;place-items:center;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--heading);cursor:pointer}
+.theme-toggle:hover{background:var(--mist)}
+.theme-toggle svg{width:17px;height:17px}
+.theme-toggle .i-sun{display:none}
+html[data-theme="dark"] .theme-toggle .i-sun{display:block}
+html[data-theme="dark"] .theme-toggle .i-moon{display:none}
 </style>
 </head>
 <body>
@@ -277,6 +293,7 @@ body{
       <nav class="switcher" aria-label="Other prototypes">
         <a href="3d-prototype.html" class="pill-link">3D Prototype</a>
         <a href="app-prototype.html" class="pill-link">App Prototype</a>
+        <a href="brand-book.html" class="pill-link">Brand Book</a>
       </nav>
 
       <div class="zoom-bar" role="group" aria-label="Zoom controls">
@@ -289,6 +306,7 @@ body{
 
       <a href="assets/PulsePin-Business-Model-Canvas.pdf" target="_blank" rel="noopener" class="pill-link">Open PDF ↗</a>
       <a href="assets/PulsePin-Business-Model-Canvas.pdf" download="PulsePin-Business-Model-Canvas.pdf" class="pill-link btn-pdf">Download PDF</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg></button>
     </div>
   </div>
 </header>
