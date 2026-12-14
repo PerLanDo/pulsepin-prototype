@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PulsePin · Prototypes &amp; Business Model Canvas</title>
-<meta name="description" content="PulsePin (HomeSafe Innovations) — Interactive 3D Hardware Prototype, Clickable App & Partner Responder Prototype, Narrated Product Walkthrough, and Business Model Canvas for ENT101 at MSU-IIT.">
+<title>PulsePin · Prototypes, Pitch Slides, How It Works &amp; Q&amp;A Practice</title>
+<meta name="description" content="PulsePin (HomeSafe Innovations) — Interactive 3D Hardware Prototype, Clickable App & Partner Responder Prototype, Pitch Slides, How It Works Guide, Team Q&A Practice, Narrated Walkthrough, and Business Model Canvas for ENT101 at MSU-IIT.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 5C19.5 5 11 14.3 11 26c0 14.5 21 33 21 33s21-18.5 21-33C53 14.3 44.5 5 32 5z' fill='%232B4C67' stroke='%237EC3C8' stroke-width='3'/%3E%3Ccircle cx='32' cy='26' r='12' fill='%23fff'/%3E%3Cpath d='M3 26h20l3-7 4 15 4-12 2 4h25' fill='none' stroke='%23FF4F5E' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -661,21 +661,633 @@ a:focus-visible,button:focus-visible{
   color:var(--muted);
 }
 
+/* Pitch Slides Viewer */
+.slides-panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-md);
+  padding:clamp(18px, 2vw, 26px);
+}
+.slides-grid{
+  display:grid;
+  grid-template-columns:minmax(0, 1.55fr) minmax(320px, 0.85fr);
+  gap:24px;
+  align-items:stretch;
+}
+.slide-stage-col{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.slide-frame{
+  position:relative;
+  aspect-ratio:16/9;
+  width:100%;
+  border-radius:16px;
+  overflow:hidden;
+  background:#F7F7FA;
+  border:1px solid var(--line);
+}
+.slide-frame img,
+.slide-frame video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:contain;
+  background:#F7F7FA;
+}
+.slide-vid-badge{
+  position:absolute;
+  left:12px;
+  top:12px;
+  background:rgba(43,76,103,.9);
+  color:#fff;
+  font-size:11.5px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:999px;
+  pointer-events:none;
+}
+.slide-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.slide-dots{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.slide-dot{
+  width:32px;
+  height:32px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--off);
+  color:var(--slate);
+  font-family:inherit;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+}
+.slide-dot:hover{
+  background:var(--mist);
+  border-color:rgba(43,76,103,.38);
+}
+.slide-dot.active{
+  background:var(--slate);
+  border-color:var(--slate);
+  color:#fff;
+}
+.slide-nav-btns{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.slide-notes-box{
+  background:var(--off);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.slide-meta-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.slide-num-tag{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--teal-ink);
+}
+.slide-time-tag{
+  font-size:12px;
+  font-weight:700;
+  color:var(--slate);
+  background:var(--mist);
+  padding:3px 10px;
+  border-radius:999px;
+}
+.slide-notes-box h3{
+  margin:0;
+  font-size:21px;
+  font-weight:800;
+  color:var(--slate);
+  line-height:1.2;
+}
+.pill-toggle{
+  display:inline-flex;
+  gap:4px;
+  padding:3px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  align-self:flex-start;
+}
+.pill-toggle button{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:7px;
+  cursor:pointer;
+}
+.pill-toggle button[aria-pressed="true"]{
+  background:var(--slate);
+  color:#fff;
+}
+.slide-script-text{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px;
+  font-size:15px;
+  line-height:1.6;
+  color:var(--ink);
+  flex:1;
+}
+.slide-script-text b{
+  color:var(--red-d);
+  font-weight:800;
+}
+.slide-tip-box{
+  font-size:13px;
+  color:var(--muted);
+  background:var(--mist);
+  border-radius:10px;
+  padding:10px 12px;
+}
+.slide-tip-box strong{color:var(--slate)}
+
+/* How It Works Section */
+.how-flow{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:16px;
+}
+.how-step{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:18px 16px;
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.how-step.highlight{
+  border-color:rgba(255,79,94,.45);
+  background:linear-gradient(180deg,#FFF8F9 0%,#FFFFFF 100%);
+}
+.how-step-num{
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--slate);
+  line-height:1.1;
+}
+.how-step.highlight .how-step-num{color:var(--red)}
+.how-step h3{
+  margin:2px 0 0;
+  font-size:15.5px;
+  font-weight:800;
+  color:var(--slate);
+}
+.how-step p{
+  margin:0;
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.48;
+}
+.tiers-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:24px;
+}
+.tier-card{
+  background:var(--mist);
+  border:1px solid rgba(43,76,103,.15);
+  border-radius:var(--radius-md);
+  padding:16px 18px;
+}
+.tier-card strong{
+  display:block;
+  font-size:14.5px;
+  font-weight:800;
+  color:var(--slate);
+  margin-bottom:4px;
+}
+.tier-card p{
+  margin:0;
+  font-size:13.5px;
+  color:var(--ink);
+  opacity:.86;
+}
+.how-two-col{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  margin-bottom:20px;
+}
+.info-panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:22px 24px;
+  box-shadow:var(--shadow-sm);
+}
+.info-panel h3{
+  margin:0 0 12px;
+  font-size:18px;
+  font-weight:800;
+  color:var(--slate);
+}
+.info-panel p{
+  margin:0 0 10px;
+  font-size:14px;
+  color:var(--muted);
+}
+.info-panel ul{
+  margin:0;
+  padding-left:18px;
+  font-size:14px;
+  color:var(--ink);
+}
+.info-panel li{margin-bottom:7px}
+.table-wrap{overflow-x:auto}
+.spec-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13.5px;
+}
+.spec-table th,
+.spec-table td{
+  text-align:left;
+  padding:9px 8px;
+  border-top:1px solid var(--line);
+  vertical-align:top;
+}
+.spec-table thead th{
+  border-top:0;
+  color:var(--slate);
+  font-weight:800;
+  font-size:12.5px;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+.spec-table tbody th{
+  color:var(--slate);
+  font-weight:700;
+  white-space:nowrap;
+}
+.nums-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+  gap:12px;
+  margin-bottom:20px;
+}
+.num-tile{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 16px;
+  box-shadow:var(--shadow-sm);
+}
+.num-tile b{
+  display:block;
+  font-size:21px;
+  font-weight:800;
+  color:var(--slate);
+  letter-spacing:-.02em;
+  line-height:1.15;
+  margin-bottom:4px;
+}
+.num-tile span{
+  display:block;
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.35;
+}
+.never-say-panel{
+  background:#FFF7F8;
+  border:1px solid rgba(255,79,94,.32);
+  border-radius:var(--radius-lg);
+  padding:20px 24px;
+}
+.never-say-panel h3{
+  margin:0 0 10px;
+  font-size:17px;
+  font-weight:800;
+  color:#B42333;
+}
+.never-say-list{
+  margin:0;
+  padding-left:20px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px 24px;
+  font-size:13.5px;
+  color:var(--ink);
+}
+.never-say-list li::marker{
+  content:"✕  ";
+  color:var(--red);
+  font-weight:800;
+}
+
+/* Q&A Practice Section */
+.qa-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.qa-filters{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.filter-btn{
+  min-height:36px;
+  padding:0 13px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--slate);
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+}
+.filter-btn:hover{
+  background:var(--mist);
+  border-color:rgba(43,76,103,.38);
+}
+.filter-btn[aria-pressed="true"]{
+  background:var(--slate);
+  border-color:var(--slate);
+  color:#fff;
+}
+.qa-grid{
+  display:grid;
+  grid-template-columns:minmax(0, 1.45fr) minmax(300px, 0.85fr);
+  gap:20px;
+  align-items:start;
+}
+.qa-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-md);
+  padding:clamp(20px, 2.2vw, 28px);
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  min-height:420px;
+}
+.qa-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.qa-badges{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.qa-badge{
+  font-size:11.5px;
+  font-weight:800;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--mist);
+  color:var(--slate);
+}
+.qa-badge.curve{
+  background:rgba(255,79,94,.13);
+  color:#C82336;
+}
+.qa-badge.lead{
+  background:var(--off);
+  border:1px solid var(--line);
+  color:var(--teal-ink);
+}
+.qa-pos{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--muted);
+}
+.qa-question{
+  margin:0;
+  font-size:clamp(21px, 2.1vw, 29px);
+  font-weight:800;
+  line-height:1.22;
+  color:var(--slate);
+  letter-spacing:-.02em;
+}
+.qa-timer-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.qa-bar{
+  height:7px;
+  border-radius:999px;
+  background:var(--mist);
+  overflow:hidden;
+}
+.qa-bar i{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--teal);
+  transition:width .2s linear,background-color .2s ease;
+}
+.qa-bar i.late{background:var(--red)}
+.qa-timer-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:13px;
+  color:var(--muted);
+}
+.qa-timer-btn{
+  border:1px solid var(--line);
+  background:var(--off);
+  color:var(--slate);
+  font-family:inherit;
+  font-size:12px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.qa-timer-btn:hover{background:var(--mist)}
+.qa-answer{
+  background:var(--off);
+  border-left:4px solid var(--teal);
+  border-radius:0 12px 12px 0;
+  padding:16px 18px;
+}
+.qa-answer ul{
+  margin:0 0 12px;
+  padding-left:20px;
+  font-size:14.5px;
+  font-weight:700;
+  color:var(--slate);
+}
+.qa-answer li{margin-bottom:4px}
+.qa-answer p{
+  margin:0;
+  font-size:14.5px;
+  color:var(--ink);
+  line-height:1.58;
+}
+.qa-actions{
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  padding-top:6px;
+}
+.qa-sidebar{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.qa-stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  text-align:center;
+}
+.qa-stats div{
+  background:var(--off);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 6px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+}
+.qa-stats b{
+  display:block;
+  font-size:22px;
+  font-weight:800;
+  color:var(--slate);
+  line-height:1.1;
+  margin-bottom:2px;
+}
+.qa-search{
+  width:100%;
+  min-height:38px;
+  padding:0 12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--off);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:13.5px;
+}
+.qa-search:focus{
+  outline:2px solid var(--teal);
+  background:#fff;
+}
+.qa-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+  max-height:330px;
+  overflow-y:auto;
+  border-top:1px solid var(--line);
+}
+.qa-list li button{
+  width:100%;
+  text-align:left;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:transparent;
+  padding:9px 6px;
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  font-family:inherit;
+  font-size:13px;
+  color:var(--ink);
+  cursor:pointer;
+}
+.qa-list li button:hover{
+  background:var(--off);
+  color:var(--slate);
+}
+.qa-list li button.active{
+  background:var(--mist);
+  font-weight:700;
+  color:var(--slate);
+}
+.qa-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  flex:none;
+  margin-top:5px;
+  background:#C6D4DC;
+}
+.qa-dot.g{background:#2A9D8F}
+.qa-dot.s{background:var(--red)}
+
 @media (max-width:1079px){
-  .walkthrough-grid{grid-template-columns:1fr}
+  .walkthrough-grid,.slides-grid,.qa-grid{grid-template-columns:1fr}
+  .how-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:940px){
-  .hero-grid{grid-template-columns:1fr;gap:24px}
-  .proto-grid{grid-template-columns:1fr}
-  .facts-grid{grid-template-columns:1fr}
+  .hero-grid,.proto-grid,.facts-grid,.how-two-col,.tiers-grid,.never-say-list{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   .container{padding:0 16px}
-  .nav-links{display:none}
+  .nav-inner{flex-direction:column;align-items:stretch;gap:8px;padding:10px 0}
+  .nav-links{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .nav-links a{white-space:nowrap;padding:6px 12px;font-size:12.5px}
   .hero{padding:22px 0 18px}
   .flow-steps{grid-template-columns:1fr;gap:6px}
   .flow-arrow{transform:rotate(90deg);padding:2px 0}
-  .bmc-panel,.walkthrough-panel,.card-body{padding:16px}
+  .how-flow{grid-template-columns:1fr}
+  .bmc-panel,.walkthrough-panel,.slides-panel,.card-body,.info-panel,.qa-card{padding:16px}
   .bmc-hint{position:static;display:inline-block;margin:10px}
 }
 </style>
@@ -697,8 +1309,11 @@ a:focus-visible,button:focus-visible{
     </a>
     <nav class="nav-links" aria-label="Page sections">
       <a href="#prototypes">Prototypes</a>
-      <a href="#video">Walkthrough Video</a>
-      <a href="#bmc">Business Model Canvas</a>
+      <a href="#slides">Pitch Slides</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#qa-practice">Q&amp;A Practice</a>
+      <a href="#video">Walkthrough</a>
+      <a href="#bmc">BMC</a>
     </nav>
   </div>
 </header>
@@ -717,8 +1332,9 @@ a:focus-visible,button:focus-visible{
         <div class="hero-actions">
           <a href="app-prototype.html" class="btn btn-primary">Launch App Prototype →</a>
           <a href="3d-prototype.html" class="btn btn-secondary">Explore 3D Hardware</a>
-          <a href="#video" class="btn btn-ghost">Watch Walkthrough</a>
-          <a href="#bmc" class="btn btn-ghost">View BMC</a>
+          <a href="#slides" class="btn btn-ghost">Pitch Slides</a>
+          <a href="#how-it-works" class="btn btn-ghost">How It Works</a>
+          <a href="#qa-practice" class="btn btn-ghost">Q&amp;A Practice</a>
         </div>
       </div>
 
@@ -803,6 +1419,274 @@ a:focus-visible,button:focus-visible{
             </div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PITCH DECK SLIDES -->
+  <section class="section" id="slides">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Final Pitch Deck · 13 Main Slides</div>
+          <h2>Pitch Slides &amp; Speaker Script</h2>
+          <p class="sec-sub">Review every slide Perlan will present on stage—including the Slide 7 scenario animation—so the whole team stays aligned for Q&amp;A.</p>
+        </div>
+      </div>
+
+      <div class="slides-panel">
+        <div class="slides-grid">
+          <div class="slide-stage-col">
+            <div class="slide-frame" id="slideFrame">
+              <img id="slideImg" src="assets/slides/slide-01.jpg" alt="Slide 1: Three lives">
+              <video id="slideVid" src="assets/slides/animation.mp4" controls playsinline preload="metadata" hidden></video>
+              <span class="slide-vid-badge" id="slideVidBadge" hidden>Slide 7 · Autoplay Scenario Animation (14s)</span>
+            </div>
+            <div class="slide-controls">
+              <div class="slide-dots" id="slideDots" aria-label="Jump to slide"></div>
+              <div class="slide-nav-btns">
+                <button type="button" class="btn btn-ghost" id="slideFsBtn">Full Screen</button>
+                <button type="button" class="btn btn-ghost" id="slidePrevBtn">← Prev</button>
+                <button type="button" class="btn btn-secondary" id="slideNextBtn">Next →</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="slide-notes-box" aria-label="Slide script and notes">
+            <div class="slide-meta-row">
+              <span class="slide-num-tag" id="slideNumTag">Slide 1 of 13</span>
+              <span class="slide-time-tag" id="slideTimeTag">Target 17 s</span>
+            </div>
+            <h3 id="slideTitle">Three lives</h3>
+            <div class="pill-toggle" role="group" aria-label="Script view mode">
+              <button type="button" id="modeFullBtn" aria-pressed="true">Spoken Script</button>
+              <button type="button" id="modeCuesBtn" aria-pressed="false">Key Cues</button>
+            </div>
+            <div class="slide-script-text" id="slideScriptText"></div>
+            <div class="slide-tip-box" id="slideTipBox"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS (TEAM PRODUCT GUIDE) -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Team Product Guide</div>
+          <h2>How PulsePin Works</h2>
+          <p class="sec-sub">End-to-end flow, three-tier connectivity, hardware specs, pricing, key numbers, and critical Q&amp;A guardrails.</p>
+        </div>
+      </div>
+
+      <!-- 5-step flow -->
+      <div class="how-flow">
+        <div class="how-step">
+          <div class="how-step-num">1 · 2s</div>
+          <h3>Hold the Button</h3>
+          <p>Press and hold the recessed 260 gf front SOS button for 2 seconds (adjustable 1.5–3 s). Short taps and bumps are ignored.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">2 · BLE</div>
+          <h3>Wearable → Phone</h3>
+          <p>Bluetooth Low Energy signals the paired phone in your pocket or bag. The screen stays completely dark and silent.</p>
+        </div>
+        <div class="how-step highlight">
+          <div class="how-step-num">3 · &lt;3s</div>
+          <h3>Alert Leaves Phone</h3>
+          <p>Sends last-known location immediately (&lt;3 s target), then a fresh GPS fix. One short silent buzz confirms delivery.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">4 · Live</div>
+          <h3>Guardians Alerted</h3>
+          <p>Guardians get a loud push alarm plus SMS with a map link. Live updates run every 15 s on data or 5 min by SMS until resolved.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">5 · 1 Tap</div>
+          <h3>Guardian Acts</h3>
+          <p>Tap "Ask if safe" (silent ping) or call 911, 112, barangay BPAT, or police in one tap. PulsePin never auto-dials police.</p>
+        </div>
+      </div>
+
+      <!-- Three-tier connectivity -->
+      <div class="tiers-grid">
+        <div class="tier-card">
+          <strong>Tier 1 · Online (Data / Wi-Fi)</strong>
+          <p>Server sends a loud push alert plus cloud SMS to every guardian. <b>Guardians need zero internet</b> to receive the alert and map link.</p>
+        </div>
+        <div class="tier-card">
+          <strong>Tier 2 · Data Dead Zone</strong>
+          <p>Android sends SMS directly from the user's own SIM (needs cellular signal &amp; load/promo). <i>Note: iOS blocks silent background SMS.</i></p>
+        </div>
+        <div class="tier-card">
+          <strong>Tier 3 · No Signal</strong>
+          <p>Alert is queued on the phone and retried automatically the moment signal returns. Nothing can send while the phone is off or out of range.</p>
+        </div>
+      </div>
+
+      <!-- Hardware & Safety Features -->
+      <div class="how-two-col">
+        <div class="info-panel">
+          <h3>Keychain vs. Bracelet Hardware</h3>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr><th>Spec</th><th>Carabiner Keychain</th><th>Silicone Bracelet</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>Price</th><td>₱499</td><td>₱599</td></tr>
+                <tr><th>BLE Chip</th><td>nRF52832 (Raytac MDBT42Q)</td><td>nRF52810 mini module</td></tr>
+                <tr><th>Battery</th><td>180 mAh LiPo · 2–3 months (target)</td><td>90 mAh LiPo · 1–1.5 months (target)</td></tr>
+                <tr><th>Claimed Range</th><td>~10 m (phone on you / same room)</td><td>~5 m (phone on you / same room)</td></tr>
+                <tr><th>Side Button</th><td>Right flank (recessed)</td><td>Top rim (recessed)</td></tr>
+                <tr><th>Shared</th><td colspan="2">100% sealed IP67 (rain, splashes, 1 m / 30 min) · zero open ports · shared 2-pin magnetic pogo USB charger · vibration motor (1 buzz = sent, 3 buzzes = not delivered) · no light or sound · 6-month warranty</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h3>False Alarms, PINs &amp; 2nd Side Button</h3>
+          <ul>
+            <li><b>False-alarm protection:</b> Recessed 260 gf button + 2-second hold, built-in Test Mode, and opt-in direct responder alerts (guardians are always alerted).</li>
+            <li><b>Safe PIN vs. Duress PIN:</b> Enter your Safe PIN (demo: <code>1234</code>) to cancel. If forced to cancel, the Duress PIN (demo: <code>9999</code>) looks like a normal cancel on screen while silently warning guardians the danger is real.</li>
+            <li><b>Programmable Side Button (2s hold):</b> Separate from silent SOS; configured in Settings to either:
+              <br>• <b>Announced Safety Audio:</b> Phone announces <i>"This is a safety recording..."</i> (RA 4200 compliant, max 10 min, encrypted, auto-deleted after 30 days unless saved).
+              <br>• <b>Call Guardian:</b> Calls primary guardian via phone speaker/mic (direct on Android; iOS prompts). <b>Calls are never recorded.</b>
+            </li>
+            <li><b>Privacy first:</b> No continuous tracking—location is shared only during an active alert.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Plans & Team Roles -->
+      <div class="how-two-col">
+        <div class="info-panel">
+          <h3>Plans &amp; Revenue Model</h3>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <tbody>
+                <tr><th>Free Core</th><td>Silent SOS on all 3 tiers · up to 3 guardians · live location &amp; SMS updates until resolved · 7-day history · discreet mode · 1-tap responder calls · "Ask if safe" · safe &amp; duress PINs · test mode. <b>Safety is never paywalled.</b></td></tr>
+                <tr><th>PulsePin Plus</th><td><b>₱49/month</b> or <b>₱499/year</b>: unlimited guardians · 30-day history · encrypted cloud backup of safety audio.</td></tr>
+                <tr><th>Institutional</th><td>Schools, employers (BPO, hospitals, fleets), LGUs: responder dashboard (e.g., campus security desk), bulk devices, reports (quoted per user/year).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h3>Team Q&amp;A Roles (HomeSafe Innovations)</h3>
+          <p><i>"Three networking students solving a connectivity problem."</i></p>
+          <ul>
+            <li><b>Perlan Jubay</b> — Product &amp; Pitch Lead, Mobile App &amp; UX (pitch flow, app screens, PINs, safety audio, pricing, business model, branding).</li>
+            <li><b>Shayne M. Sabayton</b> — Alert Network &amp; Backend (three-tier routing, cloud SMS gateway, Android SIM fallback vs iOS limits, live GPS updates, responder desk).</li>
+            <li><b>Johary Mimbala</b> — Device Connectivity &amp; Testing (Nordic nRF52 BLE 5.0 modules, battery targets, IP67 sealing, magnetic charger, vibration feedback, BLE range &amp; testing).</li>
+          </ul>
+          <p style="margin-top:8px">Hardware assembly and IP67 casing are handled by partner manufacturers.</p>
+        </div>
+      </div>
+
+      <!-- Key Numbers -->
+      <div class="nums-grid" aria-label="Key product and pitch numbers">
+        <div class="num-tile"><b>₱499 / ₱599</b><span>Keychain / Bracelet price</span></div>
+        <div class="num-tile"><b>₱49 / mo</b><span>PulsePin Plus (₱499/yr)</span></div>
+        <div class="num-tile"><b>16,118</b><span>Rapes, robberies, assaults (PNP 2025)</span></div>
+        <div class="num-tile"><b>44 / day</b><span>16,118 ÷ 365 days</span></div>
+        <div class="num-tile"><b>10–15 s</b><span>To grab, unlock &amp; dial phone (est.)</span></div>
+        <div class="num-tile"><b>&lt;3 s</b><span>Target for alert to leave phone</span></div>
+        <div class="num-tile"><b>~10 m / ~5 m</b><span>Claimed range: Keychain / Bracelet</span></div>
+        <div class="num-tile"><b>2–3 / 1–1.5 mo</b><span>Battery target: Keychain / Bracelet</span></div>
+        <div class="num-tile"><b>₱280,000</b><span>12-month pilot seed (Q&amp;A only)</span></div>
+        <div class="num-tile"><b>₱450 → ₱280</b><span>Unit cost: 200 pilot → 1,000+ scale</span></div>
+        <div class="num-tile"><b>~1,500 units</b><span>Break-even at scale margin</span></div>
+        <div class="num-tile"><b>₱10–₱15</b><span>SMS cost per 30-min incident</span></div>
+      </div>
+
+      <!-- Never Say Guardrails -->
+      <div class="never-say-panel">
+        <h3>Never Say During Q&amp;A (Feasibility &amp; Legal Guardrails)</h3>
+        <ul class="never-say-list">
+          <li>It uses other telcos' towers or the phone's emergency-call path.</li>
+          <li>It calls 911 or police automatically / silently by itself.</li>
+          <li>It sends silent background SMS on iPhone (Android only).</li>
+          <li>It works when the phone is off, dead, or out of Bluetooth range.</li>
+          <li>It prevents crime (say: it gets help moving faster).</li>
+          <li>It's flood-proof or drop-proof (IP67 = rain, splashes, 1 m for 30 min).</li>
+          <li>It detects falls or unconsciousness (needs a deliberate 2s hold).</li>
+          <li>"Works without mobile data" without the iPhone note—say <b>"Your family gets it, even without internet."</b></li>
+          <li>"Dead zones"—always say <b>"data dead zones"</b>.</li>
+          <li>Safety audio is court evidence or records secretly (RA 4200 forbids secret recording).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM Q&A PRACTICE DRILL -->
+  <section class="section" id="qa-practice">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Interactive Team Drill · 35 Panel Questions</div>
+          <h2>Q&amp;A Practice Flashcards</h2>
+          <p class="sec-sub">Practice answering out loud in under 20 seconds, then reveal the bullet points and spoken answer. Ratings save automatically on your device.</p>
+        </div>
+      </div>
+
+      <div class="qa-toolbar">
+        <div class="qa-filters" id="qaFilters" role="group" aria-label="Filter Q&A deck">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (35)</button>
+          <button type="button" class="filter-btn" data-filter="backup" aria-pressed="false">Backup Slides (16)</button>
+          <button type="button" class="filter-btn" data-filter="curve" aria-pressed="false">Curveballs (19)</button>
+          <button type="button" class="filter-btn" data-filter="tech" aria-pressed="false">Connectivity &amp; Tech</button>
+          <button type="button" class="filter-btn" data-filter="product" aria-pressed="false">Hardware &amp; Product</button>
+          <button type="button" class="filter-btn" data-filter="biz" aria-pressed="false">Business &amp; Pitch</button>
+          <button type="button" class="filter-btn" data-filter="shaky" aria-pressed="false">Shaky Only</button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="qaShuffleBtn">Shuffle Deck</button>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-card-top">
+            <div class="qa-badges">
+              <span class="qa-badge" id="qaWhereBadge">Backup Slide 17</span>
+              <span class="qa-badge lead" id="qaLeadBadge">Lead: Shayne · Alert Network</span>
+            </div>
+            <span class="qa-pos" id="qaPos">1 of 35</span>
+          </div>
+
+          <h3 class="qa-question" id="qaQuestion">Loading question…</h3>
+
+          <div class="qa-timer-wrap">
+            <div class="qa-bar"><i id="qaBar"></i></div>
+            <div class="qa-timer-row">
+              <span id="qaTimeText">Answer out loud in under 20 seconds, then reveal.</span>
+              <button type="button" class="qa-timer-btn" id="qaTimerBtn">Restart 20s Timer</button>
+            </div>
+          </div>
+
+          <div class="qa-answer" id="qaAnswer" hidden></div>
+
+          <div class="qa-actions">
+            <button type="button" class="btn btn-secondary" id="qaRevealBtn">Show Answer</button>
+            <button type="button" class="btn btn-primary" id="qaGotItBtn" hidden>Got It ✓</button>
+            <button type="button" class="btn btn-ghost" id="qaShakyBtn" hidden>Shaky, Repeat</button>
+            <button type="button" class="btn btn-ghost" id="qaNextBtn">Next Question →</button>
+          </div>
+        </div>
+
+        <aside class="qa-sidebar" aria-label="Q&A progress and question index">
+          <div class="qa-stats">
+            <div><b id="qaCountG">0</b>Got It</div>
+            <div><b id="qaCountS">0</b>Shaky</div>
+            <div><b id="qaCountN">35</b>Not Tried</div>
+          </div>
+          <input type="search" class="qa-search" id="qaSearch" placeholder="Search questions (e.g. iPhone, IP67, 280k)…" aria-label="Search Q&A questions">
+          <ul class="qa-list" id="qaList"></ul>
+          <button type="button" class="btn btn-ghost" id="qaClearBtn" style="min-height:38px;font-size:13px">Clear My Ratings</button>
+        </aside>
       </div>
     </div>
   </section>
@@ -921,26 +1805,6 @@ a:focus-visible,button:focus-visible{
       </div>
     </div>
   </section>
-
-  <!-- QUICK FACTS STRIP -->
-  <section class="section" aria-label="Core product pillars">
-    <div class="container">
-      <div class="facts-grid">
-        <div class="fact-card">
-          <strong>2-Second Hold · Dark &amp; Silent</strong>
-          <p>Recessed 260 gf front SOS button prevents pocket misfires. Screen stays dark and silent; only a tiny silent buzz confirms delivery.</p>
-        </div>
-        <div class="fact-card">
-          <strong>Three-Tier Alerts (Online · Android SMS · Retry)</strong>
-          <p>Online sends push + cloud SMS; Android texts guardians via SIM in data dead zones (iOS requires user confirmation); retries when signal returns.</p>
-        </div>
-        <div class="fact-card">
-          <strong>Safety Never Paywalled (Free Core · Plus ₱49/mo)</strong>
-          <p>All three alert tiers, live tracking until resolved, safe/duress PINs, and guardian 1-tap calls are free. Plus adds unlimited guardians &amp; 30-day audio backup.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">
@@ -1006,6 +1870,381 @@ a:focus-visible,button:focus-visible{
     }
     setActive(activeIdx);
   });
+})();
+
+/* Pitch Deck Slides Viewer */
+(() => {
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+
+  const SLIDES = [
+    ["Three lives", 17, "10 PM. Someone follows Ana home. 3 AM. Joy, a nurse, walks to her car after her shift. A stranger is right behind her. 11:30 PM. A stranger breaks into Lolo Pedro's home and corners him. Same problem: they can't safely reach their phone.", "10 PM: **Ana**, followed · 3 AM: **Joy**, nurse, **stranger behind her** · 11:30 PM: **Lolo Pedro**, break-in, cornered · **Same problem: can't reach their phone**", "Pause after each time. Sets up the universal need across students, night-shift workers, and older adults."],
+    ["The problem", 16, "Taking out, unlocking and dialing a phone takes 10 to 15 seconds, and reaching for it can provoke the attacker. In 2025, police recorded over 16,000 rapes, robberies and assaults. That's 44 every day.", "**10–15 seconds** · reaching **provokes** · 2025: **16,000+** rapes, robberies, assaults · **44 every day**", "Source: PNP 2025 via GMA News (7,662 rapes + 3,645 robberies + 4,811 physical injuries = 16,118). 10–15 s is an estimate."],
+    ["Challenge", 6, "So: how might we let anyone call for help without touching their phone?", "**How might we** … call for help … **without touching their phone?**", "Frames the design challenge before introducing PulsePin."],
+    ["Solution", 9, "Meet PulsePin, a hidden panic button. One silent press, and your family sees your live location.", "**Meet PulsePin** · **hidden panic button** · **one silent press** · family sees **live location**", "Two form factors only: Carabiner Keychain and Silicone Bracelet (no ring)."],
+    ["How it works", 12, "Hold for two seconds. The phone stays silent. In under three seconds, your family gets your location, and calls 911 or the police in one tap.", "Hold **2 seconds** · phone **silent** · **under 3 seconds** · one tap: **911 or police**", "Under 3 seconds is the target for the alert leaving the phone. PulsePin never auto-dials police."],
+    ["Even without internet", 12, "Even without internet, your family still gets the alert as a text message. No data? Android texts from your own SIM. No signal? It sends when signal returns.", "**Even without internet** · alert as a **text message** · No data → **Android, your SIM** · No signal → sends **when it returns**", "If asked about iPhone in Q&A: iOS blocks silent background SMS, so it sends when data/signal returns (Backup Slide 17)."],
+    ["Animation", 14, "Ana holds her keychain for two seconds. Her phone stays dark in her bag. In under three seconds, her guardian sees where she is. One tap, and her guardian calls for help.", "**holds 2 s** · phone **dark in her bag** · **under 3 s**, guardian sees where she is · **one tap**, calls for help", "Press Play to watch the 14-second silent pitch animation that autoplays during the presentation."],
+    ["Target market", 7, "PulsePin is for anyone whose life may be at risk, from students to older adults.", "**Anyone at risk** · students → older adults", "Equal groups (students, night-shift workers, riders/drivers, solo travelers, older adults). Buyers: users, parents, schools, employers, LGUs."],
+    ["Competition", 9, "Other options make you grab your phone, cost more, or make noise. PulsePin costs ₱499, stays silent, and reaches your family by text.", "**Grab your phone, cost more, or noise** · PulsePin: **₱499, silent, by text**", "Compares against Phone SOS, Life360, invisaWear (₱7.5k–14.5k+), and She's Birdie (loud siren)."],
+    ["How we earn", 12, "Keychain ₱499, bracelet ₱599. The app is free. For ₱49 a month, PulsePin Plus adds extras. Schools, employers and LGUs can buy a license for their people.", "**₱499 / ₱599** · **app free** · **₱49** a month for Plus · schools, employers, LGUs **buy a license**", "Core safety (all 3 tiers, live tracking until resolved, 3 guardians, 1-tap calls) is always free."],
+    ["The ask", 9, "So support PulsePin. Help us fund our first devices, and partner with us if you are campus security, a barangay or an employer.", "**Support PulsePin** · help fund **first devices** · partner: **campus security, barangay, employer**", "No peso amounts in the main pitch; ₱280,000 seed budget & 200-unit pilot stay for Q&A (Backup Slide 23)."],
+    ["Team", 10, "We're three networking students solving a connectivity problem. I'm Perlan, on the app and the pitch. Shayne builds the alert network. Johary handles the device.", "**Three networking students** · me: **app and pitch** · Shayne: **alert network** · Johary: **the device**", "All BSIT Networks majors at MSU-IIT. Partner manufacturers handle hardware assembly and IP67 casing."],
+    ["Closing", 14, "This time, Ana, Joy and Lolo Pedro each hold one button, and their families already know where they are. Support PulsePin by HomeSafe Innovations. One press. Help is on the way. Thank you.", "**This time** … each hold **one button** · families **already know** · Support PulsePin · **One press. Help is on the way.** Thank you.", "Callbacks to Slide 1 and closes with the tagline before opening the floor to team Q&A."]
+  ];
+
+  const img = document.getElementById('slideImg');
+  const vid = document.getElementById('slideVid');
+  const vidBadge = document.getElementById('slideVidBadge');
+  const frame = document.getElementById('slideFrame');
+  const dotsWrap = document.getElementById('slideDots');
+  const numTag = document.getElementById('slideNumTag');
+  const timeTag = document.getElementById('slideTimeTag');
+  const titleEl = document.getElementById('slideTitle');
+  const scriptEl = document.getElementById('slideScriptText');
+  const tipEl = document.getElementById('slideTipBox');
+  const modeFullBtn = document.getElementById('modeFullBtn');
+  const modeCuesBtn = document.getElementById('modeCuesBtn');
+  const prevBtn = document.getElementById('slidePrevBtn');
+  const nextBtn = document.getElementById('slideNextBtn');
+  const fsBtn = document.getElementById('slideFsBtn');
+  if (!img || !dotsWrap) return;
+
+  let idx = 0;
+  let scriptMode = 'full';
+
+  function render() {
+    const s = SLIDES[idx];
+    const isVid = idx === 6;
+    img.src = 'assets/slides/slide-' + String(idx + 1).padStart(2, '0') + '.jpg';
+    img.alt = 'Slide ' + (idx + 1) + ': ' + s[0];
+    img.hidden = isVid;
+    vid.hidden = !isVid;
+    vidBadge.hidden = !isVid;
+    if (!isVid) {
+      vid.pause();
+    } else {
+      try { vid.currentTime = 0; } catch (e) {}
+    }
+
+    numTag.textContent = 'Slide ' + (idx + 1) + ' of ' + SLIDES.length;
+    timeTag.textContent = 'Target ' + s[1] + ' s';
+    titleEl.textContent = s[0];
+    scriptEl.innerHTML = scriptMode === 'full' ? esc(s[2]) : bold(s[3]);
+    tipEl.innerHTML = '<strong>Context for Q&amp;A:</strong> ' + esc(s[4]);
+
+    dotsWrap.innerHTML = SLIDES.map((sl, i) =>
+      `<button type="button" class="slide-dot${i === idx ? ' active' : ''}" data-i="${i}" title="Slide ${i + 1}: ${esc(sl[0])}" aria-label="Slide ${i + 1}: ${esc(sl[0])}">${i + 1}</button>`
+    ).join('');
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === SLIDES.length - 1;
+  }
+
+  dotsWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('.slide-dot');
+    if (!btn) return;
+    idx = Number(btn.dataset.i);
+    render();
+  });
+
+  prevBtn.addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+  nextBtn.addEventListener('click', () => { if (idx < SLIDES.length - 1) { idx++; render(); } });
+
+  modeFullBtn.addEventListener('click', () => {
+    scriptMode = 'full';
+    modeFullBtn.setAttribute('aria-pressed', 'true');
+    modeCuesBtn.setAttribute('aria-pressed', 'false');
+    render();
+  });
+  modeCuesBtn.addEventListener('click', () => {
+    scriptMode = 'cues';
+    modeFullBtn.setAttribute('aria-pressed', 'false');
+    modeCuesBtn.setAttribute('aria-pressed', 'true');
+    render();
+  });
+
+  fsBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement && frame.requestFullscreen) {
+      frame.requestFullscreen().catch(() => {});
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  });
+
+  render();
+})();
+
+/* Team Q&A Practice Drill */
+(() => {
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const STORE_KEY = 'pp-live-qa-ratings-v1';
+  const loadRatings = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { return {}; } };
+  const saveRatings = (obj) => { try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch (e) {} };
+
+  // [type, slideNum, topic, suggestedLead, question, bullets[], spokenAnswer]
+  const QA = [
+    ["backup",17,"tech","Shayne · Alert Network","How does it connect? What can't it do?",["Online: push + cloud text to every guardian","Data dead zone: Android texts from your own SIM","No signal: queued and retried","Never: other towers, silent iPhone texts, auto 911"],"Three routes, in order. Online, our server sends a push alert plus a text to every guardian, so they don't need internet. In a data dead zone, Android texts them from your own SIM. With no signal, the alert waits and retries. What we never claim: using other networks' towers, silent texts on iPhone, or calling 911 by itself."],
+    ["backup",18,"tech","Shayne · Alert Network","How do parents get the alert? Do they need internet?",["Loud push alarm + text with map link","No internet needed","Updates until resolved, every plan","Ask if safe, or call 911/112/BPAT/police"],"Parents get a loud push alarm in the app and a text with a map link, so they need no internet. Location keeps updating until the alert is resolved, on every plan. Then they can silently ask if you're safe, or call 911, 112, BPAT or the police in one tap."],
+    ["backup",19,"product","Perlan · App & UX","What about false alarms?",["Recessed, 2-second hold","\"I'm safe\" PIN cancels","Duress PIN looks like a cancel","Test mode, opt-in responders"],"The button is recessed and needs a two-second hold, so bumps don't trigger it. You cancel with an 'I'm safe' PIN. If someone forces you to cancel, a duress PIN looks like a cancel but tells your guardians it's real. There's a test mode, and direct responder alerts are opt-in."],
+    ["backup",20,"product","Perlan · App & UX","Isn't safety audio like the siren you criticise?",["SOS is always silent","Audio is optional, off by default","You choose when","Announced: RA 4200 forbids secret recording"],"No. A siren goes off by itself the moment you press, even where noise can make an attacker angrier. PulsePin's SOS is always silent. Safety audio is optional, off by default, and only starts when you choose, for example when speaking up is safer. It's announced, because RA 4200 forbids secret recording."],
+    ["backup",21,"product","Johary · Hardware","What's inside the device?",["Pre-certified Nordic nRF52 Bluetooth","IP67, no open ports, one magnetic charger","Battery: 2–3 months keychain, ~1 month bracelet","Vibration: 1 buzz = sent"],"A pre-certified Nordic Bluetooth module, chosen for low power. The casing is sealed to IP67 with no open ports, so it survives rain and splashes, and both devices use one magnetic charger. Battery targets: two to three months for the keychain, about a month for the bracelet. A tiny motor buzzes once when the alert is sent."],
+    ["backup",22,"biz","Perlan · Pitch & Biz","How does it scale?",["Campus first (MSU-IIT)","Then employers: BPO, hospitals, fleets","Then LGUs and BPAT","Same platform + responder dashboard license"],"We grow in three steps: our campus first, then employers like BPOs, hospitals and delivery fleets, then LGU and BPAT programs. It's the same app and device each time; institutions add a responder dashboard through the license."],
+    ["backup",23,"biz","Perlan · Pitch & Biz","How much do you need, and where does the money come from?",["₱280,000, 12-month pilot (estimate)","Biggest item: 200-unit batch, ₱90,000","Pilot units are sold; founders unpaid","Possible: LGU and state university safety budgets"],"Our estimate is ₱280,000 for a 12-month pilot. The biggest item is the first 200-unit batch at ₱90,000; the rest covers casing and waterproof testing, registration, legal review, software, testing and marketing, plus a contingency. The pilot units are sold, not given away, and the founders are unpaid. Possible public sources are LGU and state university public-safety budgets, still to be confirmed."],
+    ["backup",24,"biz","Perlan · Pitch & Biz","How does the branding fit your customers?",["Slate blue: trust, calm","Red only for the SOS","Teal: the connection","Looks like an everyday keychain or watch band"],"Our colors are calm, not scary: slate blue for trust, red only for the SOS, teal for the connection. And the devices look like an everyday keychain or watch band, so students, workers and older adults can all wear them without drawing attention."],
+    ["backup",25,"biz","Perlan · Pitch & Biz","Isn't \"anyone\" too broad?",["One shared need: phone can't be reached","Pilot is focused: 200 devices","MSU-IIT students, staff, partner employers"],"Every group shares one need: calling for help when the phone can't be reached. But the pilot is focused: 200 devices through MSU-IIT students and staff and partner employers, people we can reach directly."],
+    ["backup",26,"product","Any Team Member","Why not just use the phone's built-in SOS?",["Free, great when the phone is in hand","Needs repeated presses on the phone","Hard in a bag or when watched","PulsePin: phone hidden, one silent hold"],"The built-in Android and iPhone SOS is free, and that's great when the phone is in your hand. But it needs repeated button presses on the phone itself, which is hard when it's zipped in a bag or someone is watching. PulsePin works with the phone hidden, with one silent hold."],
+    ["backup",27,"biz","Perlan · Pitch & Biz","How do you reach scale? Unit cost and break-even?",["Pilot unit cost ~₱450","1,000+ units: ~₱280","Next batch from sales, orders, later round","Break-even ~1,500 devices"],"The seed only funds the pilot, where each device costs about ₱450. At 1,000 units or more, the cost drops to about ₱280. That larger batch, about another ₱280,000, comes from pilot sales, the first institutional orders and a later round. Break-even is about 1,500 devices at scale, before subscriptions."],
+    ["backup",28,"tech","Johary · Hardware","How far can the phone be from the device?",["~10 m keychain, ~5 m bracelet","Phone on you or same room","Silent warning after ~30 s without link","3 buzzes if a press can't be delivered"],"Keep the phone on you or in the same room: about 10 metres for the keychain and 5 for the bracelet. In open air it reaches further, but a body or a bag cuts the signal. If the link drops, the app warns you silently, and the wearable buzzes three times if a press couldn't be delivered."],
+    ["backup",29,"product","Johary · Hardware","How do I know it worked?",["1 short buzz = confirmed","3 buzzes = not delivered","No light, no sound"],"The wearable gives one short, silent buzz when the phone confirms the alert. Three short buzzes mean it couldn't be delivered, for example when the phone is out of range. There's no light or sound, so nobody else notices."],
+    ["backup",30,"biz","Perlan · Pitch & Biz","What does an investor get?",["Pilot backing first","Terms after results","Equity or revenue share, set with backers"],"We're asking for pilot backing first. Once the pilot proves the product works and people buy it, we'll set terms, such as equity or a revenue share, with our backers. Real results first, then terms."],
+    ["backup",31,"product","Johary · Hardware","Who builds the hardware?",["We design and test","Pre-certified Nordic module","Partner manufacturers: assembly and casing"],"We design and test it: the app, the alert network, and the device connectivity. The radio is a pre-certified Nordic Bluetooth module, and partner manufacturers handle assembly and the sealed casing."],
+    ["backup",15,"biz","Perlan · Pitch & Biz","Explain your name, logo and colors.",["Pin = your position","Pulse = your live SOS signal","Teal outline = wearable-phone link","Slate trust · red SOS only · teal connection"],"The pin is your position. The red pulse running through it is your live SOS signal. The teal outline is the link between your wearable and your phone. So the name says it too: PulsePin, a live signal from where you are. Slate blue is for trust and calm; signal red is used only for the SOS; aqua teal stands for the connection; mist and off-white keep it clean and calm, not scary."],
+    ["curve",0,"tech","Shayne · Alert Network","Does PulsePin connect directly to cell towers?",["No app can use another telco's towers","Uses the phone's own data or its own SIM","Plus a cloud SMS gateway that texts guardians"],"No. No phone app can use another provider's towers or the emergency-call path. PulsePin uses the phone's own data, or on Android its own SIM, and our cloud SMS gateway texts every guardian, so they don't need internet."],
+    ["curve",0,"tech","Johary · Hardware","What if the phone is dead, off, or left at home?",["Then nothing can be sent: be honest","App warns silently when the link drops","Wearable buzzes 3 times if not delivered"],"Then nothing can be sent, and we don't claim otherwise. That's why the app warns you silently when the wearable disconnects, and the wearable buzzes three times if a press couldn't be delivered. Like any safety app, it needs the phone on you and charged."],
+    ["curve",0,"product","Any Team Member","What if the attacker takes the keychain or bracelet?",["After the 2-second hold the alert is already out","Under 3 s to leave the phone","Only your PIN or a guardian resolves it","Forced to cancel? Duress PIN"],"Once you've held it for two seconds, the alert has already left the phone, so taking the device away doesn't stop it. Only your PIN or a guardian can resolve it, and if you're forced to cancel, the duress PIN looks like a cancel but tells your guardians it's real."],
+    ["curve",0,"tech","Shayne · Alert Network","Does it work on iPhone?",["Yes: alerts and cloud texts work","iPhone blocks silent texts from your SIM","In a data dead zone it sends when data or signal returns"],"Yes. The alert and the cloud text to guardians work on iPhone. The one difference: iPhone doesn't let apps send texts silently from your SIM, so in a data dead zone the alert goes out when data or signal returns. Guardians still never need internet."],
+    ["curve",0,"tech","Shayne · Alert Network","Why doesn't it call 911 automatically?",["Phones don't allow silent automatic emergency calls","Would flood hotlines with false alarms","Guardian confirms, then calls in one tap"],"Phones don't let apps place silent emergency calls, and automatic calls would flood hotlines with false alarms. So the guardian confirms first, then calls 911, 112, BPAT or the police in one tap."],
+    ["curve",0,"product","Any Team Member","Why not a phone app you trigger by shaking or pressing the power button?",["Still needs the phone in hand","Phone in a bag, or attacker watching","Trigger is on your wrist or bag, hidden"],"Those shortcuts still need you to touch the phone. If it's zipped in a bag or an attacker is watching every move, you can't reach it safely. PulsePin moves the trigger to your wrist or bag, so you can call for help without anyone noticing."],
+    ["curve",0,"biz","Any Team Member","Why not a smartwatch with SOS?",["About ₱10,000+","Visible, needs daily charging","PulsePin: ₱499, looks everyday, charges every 1–3 months"],"A smartwatch costs about ten thousand pesos or more, is visible, and needs charging every day. PulsePin is ₱499, looks like an everyday keychain or band, and charges every one to three months."],
+    ["curve",0,"biz","Perlan · Pitch & Biz","Students have a limited allowance. Can they afford it?",["User vs economic buyer","Parents buy it for them","Schools, employers, LGUs can sponsor units"],"That's why we separate the user from the buyer. Students wear it, and parents are motivated to buy it for them. Working users buy it themselves or get it from their employer, and schools, employers and LGU safety programs can sponsor units."],
+    ["curve",0,"biz","Perlan · Pitch & Biz","If someone can't pay the subscription, are they unprotected?",["No: safety is never paywalled","Free: SOS, 3 guardians, live location until resolved, one-tap calls","Plus only adds extras"],"No. The silent SOS, up to three guardians, live location until the alert is resolved, and the guardian's one-tap calls are all free. Plus only adds extras: unlimited guardians, 30-day history and audio backup."],
+    ["curve",0,"tech","Shayne · Alert Network","Where is your proof that \"under 3 seconds\" is true?",["It's a design target","Tested in the pilot","SMS delivery time depends on the network"],"It's our design target for the alert leaving the phone, and the pilot is where we test it. Text delivery after that depends on the network, so we don't promise it."],
+    ["curve",0,"biz","Perlan · Pitch & Biz","Where do the 10–15 seconds and the crime numbers come from?",["10–15 s: safety-device makers' estimate","Quickdraw study, CHI 2008: most time is getting the phone out","PNP 2025 via GMA News: 7,662 + 3,645 + 4,811 = 16,118"],"The 10 to 15 seconds is an estimate from safety-device makers, and the Quickdraw study at CHI 2008 found most of the time is spent just getting the phone out. The crime figures are PNP 2025 data reported by GMA News: 7,662 rapes, 3,645 robberies and 4,811 physical injuries, 16,118 in total, about 44 a day."],
+    ["curve",0,"biz","Perlan · Pitch & Biz","Did you validate the market? Did you do a survey?",["No survey: national police statistics","The pilot is our validation","Sold units, not giveaways"],"We didn't run a survey; we used national police statistics to size the problem. Our real validation is the pilot, where the devices are sold, not given away, so we'll see whether people actually buy and use it."],
+    ["curve",0,"biz","Any Team Member","Does PulsePin prevent crime?",["No, never claim that","It gets help moving faster","Family knows where you are"],"No, and we don't claim that. It gets help moving faster, because your family knows where you are within seconds, without you touching your phone."],
+    ["curve",0,"product","Johary · Hardware","Is it waterproof?",["IP67: rain, splashes, 1 m for 30 min","Not flood-proof or drop-proof"],"It's sealed to IP67, so it survives rain, splashes and brief submersion, one metre for 30 minutes. We don't claim it's flood-proof or drop-proof."],
+    ["curve",0,"product","Johary · Hardware","What if an older adult faints and can't press?",["Needs a deliberate hold","No fall or unconsciousness detection","Be honest; possible future feature"],"PulsePin needs a deliberate hold, and we don't claim fall or unconsciousness detection. It's for moments when someone is conscious but can't reach their phone."],
+    ["curve",0,"tech","Shayne · Alert Network","What if the guardian doesn't answer?",["Every guardian gets it at once (3 on Free)","Updates continue until resolved","Opt-in responder desk via institutions"],"Every guardian gets the alert at the same time, up to three on the free plan, and location keeps updating until someone resolves it. With an institutional partner, an opt-in responder desk such as campus security can be alerted too."],
+    ["curve",0,"biz","Shayne · Alert Network","What does each alert cost you?",["First texts ~₱3–₱4","30-min incident ~₱10–₱15","Covered by device sales, Plus and licenses"],"The first texts cost about three to four pesos. A 30-minute incident with live text updates to guardians costs about ten to fifteen pesos, which our device sales, Plus and licenses cover."],
+    ["curve",0,"product","Perlan · App & UX","Is it tracking me all the time?",["No continuous tracking","Location shared only during an alert"],"No. There's no continuous tracking. Your location is shared only during an alert."],
+    ["curve",0,"product","Johary · Hardware","What does the second button do?",["Same 2-second hold","Announced safety audio, or","Call guardian (audible, phone speaker)","Calls are never recorded"],"The side button is set in Settings to either start announced safety audio, which says out loud that it's recording, or call your primary guardian through the phone's speaker. It's never part of the silent SOS, and calls are never recorded."]
+  ];
+
+  const filtersWrap = document.getElementById('qaFilters');
+  const shuffleBtn = document.getElementById('qaShuffleBtn');
+  const whereBadge = document.getElementById('qaWhereBadge');
+  const leadBadge = document.getElementById('qaLeadBadge');
+  const posEl = document.getElementById('qaPos');
+  const qEl = document.getElementById('qaQuestion');
+  const barEl = document.getElementById('qaBar');
+  const timeText = document.getElementById('qaTimeText');
+  const timerBtn = document.getElementById('qaTimerBtn');
+  const ansEl = document.getElementById('qaAnswer');
+  const revealBtn = document.getElementById('qaRevealBtn');
+  const gotItBtn = document.getElementById('qaGotItBtn');
+  const shakyBtn = document.getElementById('qaShakyBtn');
+  const nextBtn = document.getElementById('qaNextBtn');
+  const countG = document.getElementById('qaCountG');
+  const countS = document.getElementById('qaCountS');
+  const countN = document.getElementById('qaCountN');
+  const searchInput = document.getElementById('qaSearch');
+  const listEl = document.getElementById('qaList');
+  const clearBtn = document.getElementById('qaClearBtn');
+  if (!qEl || !listEl) return;
+
+  let ratings = loadRatings();
+  let activeFilter = 'all';
+  let searchQuery = '';
+  let deck = QA.map((_, i) => i);
+  let pos = 0;
+  let qTimer = null;
+  let qStart = 0;
+
+  function stopTimer() {
+    if (qTimer) { clearInterval(qTimer); qTimer = null; }
+  }
+
+  function startTimer() {
+    stopTimer();
+    qStart = performance.now();
+    barEl.style.width = '0%';
+    barEl.className = '';
+    timeText.textContent = '20 s left — answer out loud, then reveal.';
+    qTimer = setInterval(() => {
+      const elapsed = (performance.now() - qStart) / 1000;
+      const pct = Math.min(100, (elapsed / 20) * 100);
+      barEl.style.width = pct + '%';
+      barEl.className = elapsed >= 16 ? 'late' : '';
+      const left = Math.max(0, Math.ceil(20 - elapsed));
+      if (left > 0) {
+        timeText.textContent = left + ' s left — keep it crisp and direct.';
+      } else {
+        timeText.textContent = '20 s up — reveal and compare your answer.';
+        stopTimer();
+      }
+    }, 150);
+  }
+
+  function rebuildDeck(keepCurrentId) {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = [];
+    for (let i = 0; i < QA.length; i++) {
+      const item = QA[i];
+      if (activeFilter === 'backup' && item[0] !== 'backup') continue;
+      if (activeFilter === 'curve' && item[0] !== 'curve') continue;
+      if (activeFilter === 'tech' && item[2] !== 'tech') continue;
+      if (activeFilter === 'product' && item[2] !== 'product') continue;
+      if (activeFilter === 'biz' && item[2] !== 'biz') continue;
+      if (activeFilter === 'shaky' && ratings[i] !== 's') continue;
+      if (q) {
+        const hay = (item[4] + ' ' + item[5].join(' ') + ' ' + item[6] + ' ' + item[3]).toLowerCase();
+        if (!hay.includes(q)) continue;
+      }
+      filtered.push(i);
+    }
+    deck = filtered;
+    if (keepCurrentId !== undefined) {
+      const found = deck.indexOf(keepCurrentId);
+      pos = found >= 0 ? found : 0;
+    } else {
+      pos = 0;
+    }
+    renderCard(false);
+    renderSidebar();
+  }
+
+  function renderStats() {
+    let g = 0, s = 0;
+    for (let i = 0; i < QA.length; i++) {
+      if (ratings[i] === 'g') g++;
+      else if (ratings[i] === 's') s++;
+    }
+    countG.textContent = g;
+    countS.textContent = s;
+    countN.textContent = QA.length - g - s;
+  }
+
+  function renderSidebar() {
+    renderStats();
+    const curId = deck[pos];
+    if (!deck.length) {
+      listEl.innerHTML = '<li style="padding:12px 6px;font-size:13px;color:var(--muted)">No questions match this filter.</li>';
+      return;
+    }
+    listEl.innerHTML = deck.map((id, idx) => {
+      const r = ratings[id] || '';
+      const active = id === curId ? ' active' : '';
+      return `<li><button type="button" class="${active}" data-pos="${idx}"><span class="qa-dot ${r}"></span><span>${esc(QA[id][4])}</span></button></li>`;
+    }).join('');
+  }
+
+  function renderCard(autoStartTimer) {
+    stopTimer();
+    ansEl.hidden = true;
+    revealBtn.hidden = false;
+    gotItBtn.hidden = true;
+    shakyBtn.hidden = true;
+    barEl.style.width = '0%';
+    barEl.className = '';
+
+    if (!deck.length) {
+      whereBadge.textContent = activeFilter === 'shaky' ? 'All Clear' : 'No Matches';
+      whereBadge.className = 'qa-badge';
+      leadBadge.textContent = 'Switch filter or clear search';
+      posEl.textContent = '0 of 0';
+      qEl.textContent = activeFilter === 'shaky'
+        ? 'No shaky questions left — nice work! Switch to All (35) to keep drilling.'
+        : 'No questions match your search or filter.';
+      timeText.textContent = '';
+      revealBtn.hidden = true;
+      nextBtn.hidden = true;
+      timerBtn.hidden = true;
+      return;
+    }
+
+    nextBtn.hidden = false;
+    timerBtn.hidden = false;
+    const id = deck[pos];
+    const item = QA[id];
+    whereBadge.textContent = item[0] === 'backup' ? 'Backup Slide ' + item[1] : 'Curveball Question';
+    whereBadge.className = 'qa-badge' + (item[0] === 'curve' ? ' curve' : '');
+    leadBadge.textContent = 'Lead: ' + item[3];
+    posEl.textContent = (pos + 1) + ' of ' + deck.length;
+    qEl.textContent = item[4];
+    ansEl.innerHTML =
+      '<ul>' + item[5].map((pt) => '<li>' + esc(pt) + '</li>').join('') + '</ul>' +
+      '<p>' + esc(item[6]) + '</p>';
+
+    if (autoStartTimer) {
+      startTimer();
+    } else {
+      timeText.textContent = 'Answer out loud in under 20 seconds, then reveal.';
+    }
+  }
+
+  revealBtn.addEventListener('click', () => {
+    stopTimer();
+    ansEl.hidden = false;
+    revealBtn.hidden = true;
+    gotItBtn.hidden = false;
+    shakyBtn.hidden = false;
+  });
+
+  function rateCurrent(val) {
+    if (!deck.length) return;
+    const id = deck[pos];
+    ratings[id] = val;
+    saveRatings(ratings);
+    if (activeFilter === 'shaky' && val === 'g') {
+      rebuildDeck();
+      return;
+    }
+    pos = (pos + 1) % deck.length;
+    renderCard(true);
+    renderSidebar();
+  }
+
+  gotItBtn.addEventListener('click', () => rateCurrent('g'));
+  shakyBtn.addEventListener('click', () => rateCurrent('s'));
+  nextBtn.addEventListener('click', () => {
+    if (!deck.length) return;
+    pos = (pos + 1) % deck.length;
+    renderCard(true);
+    renderSidebar();
+  });
+  timerBtn.addEventListener('click', startTimer);
+
+  filtersWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    activeFilter = btn.dataset.filter;
+    filtersWrap.querySelectorAll('.filter-btn').forEach((b) =>
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false')
+    );
+    rebuildDeck();
+  });
+
+  shuffleBtn.addEventListener('click', () => {
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    pos = 0;
+    renderCard(true);
+    renderSidebar();
+  });
+
+  searchInput.addEventListener('input', () => {
+    searchQuery = searchInput.value;
+    rebuildDeck();
+  });
+
+  listEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-pos]');
+    if (!btn) return;
+    pos = Number(btn.dataset.pos);
+    renderCard(true);
+    renderSidebar();
+  });
+
+  clearBtn.addEventListener('click', () => {
+    ratings = {};
+    saveRatings(ratings);
+    if (activeFilter === 'shaky') rebuildDeck();
+    else renderSidebar();
+  });
+
+  rebuildDeck();
 })();
 </script>
 </body>
