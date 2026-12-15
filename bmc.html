@@ -341,6 +341,7 @@ html[data-theme="dark"] .theme-toggle .i-moon{display:none}
   const MIN_ZOOM = 0.75;
   const MAX_ZOOM = 2.50;
   const STEP = 0.25;
+  const BASE_W = 1279; // width at 100%; bmc.png is 3x this so zooming stays sharp
 
   let mode = 'fit';
   let zoom = 1;
@@ -352,7 +353,7 @@ html[data-theme="dark"] .theme-toggle .i-moon{display:none}
   function currentFitScale(){
     if (!img.naturalWidth) return 1;
     const avail = Math.max(320, stage.clientWidth - 32);
-    return Math.min(1, avail / img.naturalWidth);
+    return Math.min(1, avail / BASE_W);
   }
 
   function apply(){
@@ -364,7 +365,7 @@ html[data-theme="dark"] .theme-toggle .i-moon{display:none}
       const pct = Math.round(currentFitScale() * 100);
       readout.textContent = img.naturalWidth ? `Fit (${pct}%)` : 'Fit';
     } else {
-      const natW = img.naturalWidth || 1600;
+      const natW = BASE_W;
       img.style.width = `${Math.round(natW * zoom)}px`;
       stage.classList.add('zoomed');
       const canPan = stage.scrollWidth > stage.clientWidth + 2 || stage.scrollHeight > stage.clientHeight + 2;
